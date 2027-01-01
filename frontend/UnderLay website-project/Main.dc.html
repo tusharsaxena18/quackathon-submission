@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UnderLay, home</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600&amp;family=Funnel+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+html,body{margin:0}
+p{margin:0;text-wrap:pretty}
+.b{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:left}
+.b:focus-visible,a:focus-visible,.f:focus-within,.up:focus-within{outline:2px solid #2F4BFF;outline-offset:3px}
+.nav:hover{text-decoration:underline;text-underline-offset:.3em}
+.in:focus{outline:none} .in::placeholder{color:#69707D}
+.go{transition:background .2s} .go:hover{background:#2F4BFF!important}
+.up{cursor:pointer} .up:hover{background:#E8EDFF}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.keys:not(:focus-within){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.keys:focus-within{position:absolute;z-index:4;left:4.4cqw;top:84px;display:flex;flex-wrap:wrap;gap:8px;background:#FFFFFF;border:1px solid #16181D;padding:12px}
+.keys button{padding:6px 10px;text-decoration:underline}
+.cv{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.s{position:relative;user-select:none;-webkit-user-select:none}
+.cmp{display:flex;align-items:stretch;width:min(660px,100%);min-height:64px;box-sizing:border-box;background:#FFFFFF;border:1.5px solid #16181D;border-radius:4px;transition:box-shadow .2s;cursor:auto;text-align:left}
+.pen{position:relative;width:56px;height:52px;display:flex;align-items:flex-end;justify-content:center;transition:transform .25s cubic-bezier(.2,.9,.2,1)}
+.pen:hover{transform:translateY(-4px)}
+.sl{appearance:none;-webkit-appearance:none;display:block;width:100%;height:32px;margin:0;background:linear-gradient(#16181D,#16181D) center/100% 2px no-repeat;cursor:grab}
+.sl::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:24px;background:#16181D;border:0;border-radius:2px}
+.sl::-moz-range-thumb{width:14px;height:24px;background:#16181D;border:0;border-radius:2px}
+.grow{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 5cqw;align-items:start}
+.hero{height:888px}
+.stage{position:absolute;left:0;right:0;bottom:0;height:336px}
+.ct{font-size:19px}
+.tray{transition:opacity .35s,transform .35s cubic-bezier(.2,.9,.2,1)}
+.pg{position:absolute;white-space:nowrap}
+.pg .l{display:block;font-size:16px;line-height:1.3;color:#4C5361}
+.pg .v{display:block;font-family:'Funnel Display',sans-serif;font-weight:600;font-size:27px;line-height:1.25;letter-spacing:-.025em}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.6fr) minmax(0,1fr);gap:0 26px}
+.sheet{grid-column:2;background:#FFFFFF;border:solid #16181D;border-width:0 1px;padding:30px clamp(20px,3cqw,44px)}
+.sheet.first{border-top-width:1px}.sheet.last{border-bottom-width:1px}
+.slot{height:118px}.slot.r{grid-column:3;grid-row:1}
+.ag{display:grid;grid-template-columns:190px minmax(0,1fr) auto;gap:4px 20px;padding:9px 0}
+.seat{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px 6cqw;align-items:center}
+.duel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12cqw}
+.ask{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 6cqw}
+.tab{padding:10px 0;border-bottom:3px solid transparent}
+.ans{display:block;width:100%;box-sizing:border-box;min-height:56px;padding:13px 20px!important;background:#FFFFFF!important;border:1.5px solid #16181D!important;border-radius:4px;transition:background .2s}.ans:hover{background:#E8EDFF!important}
+@keyframes boilA{0%,49%{opacity:1}50%,100%{opacity:0}}@keyframes boilB{0%,49%{opacity:0}50%,100%{opacity:1}}
+.boilA{animation:boilA 1.1s linear infinite}.boilB{animation:boilB 1.1s linear infinite}
+.fix{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 5cqw;align-items:end}
+@container (max-width:1079px){
+.hero{height:auto;display:flex;flex-direction:column}
+.stage{position:relative;height:600px;order:3;margin-top:28px;flex:none}
+}
+@container (max-width:820px){
+.seat,.duel,.ask{grid-template-columns:minmax(0,1fr)}
+.row{grid-template-columns:minmax(0,1fr)}.sheet{grid-column:1;border-width:1px!important;margin-bottom:20px}.slot,.slot.r{grid-column:1;grid-row:auto;height:52px}
+.ag{grid-template-columns:minmax(0,1fr) auto}.ag .f{grid-column:1/-1;order:3;color:#4C5361}
+.cmp{flex-wrap:wrap}
+.cmp .in{flex:1 1 100%!important;border-bottom:1px solid #C3C9D4!important}
+.cmp .go{flex:1}
+.pen{width:46px}
+.hint{display:none!important}
+.ct{font-size:32px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.links a.nav{color:#16181D;text-decoration:none}
+.links .nav{position:relative;padding:10px 0}.links .nav:hover{text-decoration:none}
+.links .ink{position:absolute;left:-3px;bottom:2px;width:calc(100% + 6px);height:10px;overflow:visible;clip-path:inset(-4px 101% -4px -4px);transition:clip-path .32s cubic-bezier(.5,.1,.2,1);pointer-events:none}
+.links .ink.on,.links .nav:hover .ink,.links .nav:focus-visible .ink{clip-path:inset(-4px -4px -4px -4px)}
+.go{transition:background .2s}.go:hover{background:#2F4BFF!important;color:#FFFFFF!important}
+@container (max-width:820px){.links{gap:18px!important}.links .wide,.links .here,.links .xs{display:none}.links .nav{white-space:nowrap;text-transform:capitalize}}
+</style>
+</helmet>
+<div ref="{{ rootRef }}" style="position:relative;container-type:inline-size;background-color:#FAFBFC;background-image:linear-gradient(#E9ECF1 1px,transparent 1px),linear-gradient(90deg,#E9ECF1 1px,transparent 1px);background-size:24px 24px;color:#16181D;font-family:'Funnel Sans',sans-serif;font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased;touch-action:{{ touch }}">
+
+  <section class="s hero" ref="{{ secHero }}" onDragOver="{{ over }}" onDragLeave="{{ away }}" onDrop="{{ dropped }}" style="user-select:auto">
+    <canvas class="cv" style="z-index:2" ref="{{ cvHero }}" aria-hidden="true"></canvas>
+<header style="position:relative;z-index:3;min-height:96px;padding:0 4.4cqw;display:flex;align-items:center;justify-content:space-between;gap:16px"><a href="Main.dc.html" aria-label="UnderLay home" style="display:flex;align-items:center;gap:11px;font-family:'Funnel Display',sans-serif;font-weight:600;font-size:23px;letter-spacing:-.02em;color:#16181D;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M0 0h8v24h-8z" fill="#16181D"></path><path d="M8 16h8v8h-8z" fill="#2F4BFF"></path><path d="M16 16h8v8h-8z" fill="#FF6A3D"></path><path d="M16 8h8v8h-8z" fill="#22B573"></path></svg>UnderLay</a><nav class="links" aria-label="Main" style="display:flex;align-items:center;gap:30px;font-size:17px"><button type="button" class="b nav wide" onClick="{{ toBoard }}">How it works<svg class="ink" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M3 6.5C24 3.6 52 2.8 78 4C94 4.7 108 5.2 117 3.4" fill="none" stroke="#DB3F1D" stroke-width="3.5" stroke-linecap="round" vector-effect="non-scaling-stroke"></path></svg></button><button type="button" class="b nav wide" onClick="{{ toRep }}">What you get<svg class="ink" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M3 6.5C24 3.6 52 2.8 78 4C94 4.7 108 5.2 117 3.4" fill="none" stroke="#DB3F1D" stroke-width="3.5" stroke-linecap="round" vector-effect="non-scaling-stroke"></path></svg></button><a class="nav " href="Report.dc.html"><span class="xs">Sample&nbsp;</span>report<svg class="ink" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M3 6.5C24 3.6 52 2.8 78 4C94 4.7 108 5.2 117 3.4" fill="none" stroke="#DB3F1D" stroke-width="3.5" stroke-linecap="round" vector-effect="non-scaling-stroke"></path></svg></a><a class="nav " href="HotSeat.dc.html">HotSeat<svg class="ink" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M3 6.5C24 3.6 52 2.8 78 4C94 4.7 108 5.2 117 3.4" fill="none" stroke="#DB3F1D" stroke-width="3.5" stroke-linecap="round" vector-effect="non-scaling-stroke"></path></svg></a><button type="button" class="b nav wide" onClick="{{ toAsk }}">Questions<svg class="ink" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M3 6.5C24 3.6 52 2.8 78 4C94 4.7 108 5.2 117 3.4" fill="none" stroke="#DB3F1D" stroke-width="3.5" stroke-linecap="round" vector-effect="non-scaling-stroke"></path></svg></button></nav></header>
+    <div style="position:relative;width:min(1240px,91cqw);margin:0 auto;padding-top:44px;text-align:center">
+      <h1 style="margin:0;font-family:'Funnel Display',sans-serif;font-weight:500;font-size:clamp(42px,5.2cqw,92px);line-height:1;letter-spacing:-.04em;text-wrap:balance">Drop in your pitch. Watch seven agents <span ref="{{ aU }}" style="display:inline-block">take it apart.</span></h1>
+      <div class="cmp f" style="box-shadow:{{ glow }};margin:40px auto 0">
+        <input class="in" type="text" maxlength="18" aria-label="Your startup’s name" placeholder="Your startup’s name" value="{{ typed }}" onInput="{{ type }}" onChange="{{ type }}" onKeyDown="{{ enter }}" style="flex:1;min-width:0;min-height:56px;font:inherit;color:inherit;border:0;background:none;padding:0 20px">
+        <label class="up" style="display:flex;align-items:center;gap:10px;min-height:56px;padding:0 20px;font-weight:600;white-space:nowrap;transition:background .2s"><svg width="15" height="18" viewBox="0 0 15 18" fill="none" stroke="#16181D" stroke-width="1.8" aria-hidden="true"><path d="M7.5 13V2M3 6.5L7.5 2L12 6.5M1 17H14"></path></svg><span style="overflow:hidden;text-overflow:ellipsis;max-width:11em">{{ upText }}</span><input type="file" accept=".pdf,.ppt,.pptx,.key" onChange="{{ pick }}" style="position:absolute;width:1px;height:1px;opacity:0"></label>
+        <a class="b go" href="Running.dc.html" onClick="{{ run }}" style="display:flex;align-items:center;justify-content:center;text-decoration:none;border-radius:0 2px 2px 0;min-height:56px;background:#16181D;color:#FFFFFF;font-weight:600;padding:0 26px;text-align:center">Evaluate</a>
+      </div>
+      <p style="margin-top:16px;font-size:17px;color:#3C424F">It’s free. No account needed.</p><div style="margin-top:2px;min-height:27px;font-size:17px;color:#4C5361" aria-live="polite">{{ heroNote }}</div>
+    </div>
+    <div class="stage" ref="{{ squares }}">
+      <canvas ref="{{ cvSq }}" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%"></canvas>
+      <sc-for list="{{ cols }}" as="c" hint-placeholder-count="7"><div style="position:absolute;left:{{ c.x }}px;top:{{ c.y }}px;width:{{ c.w }}px"><span ref="{{ c.ref }}" style="display:inline-block;font-family:'Funnel Display',sans-serif;font-weight:600;font-size:19px;line-height:1.2;letter-spacing:-.02em;white-space:nowrap">{{ c.name }}</span><span style="display:block;font-size:15px;line-height:1.3;margin-top:4px;color:#4C5361">{{ c.who }}</span></div></sc-for>
+    </div>
+  </section>
+
+  <section class="s" ref="{{ secBoard }}" style="height:{{ boardH }}px">
+    <div class="s" ref="{{ stage }}" onPointerDown="{{ dBoard }}" onPointerMove="{{ mv }}" onPointerUp="{{ upp }}" onPointerCancel="{{ upp }}" style="position:sticky;top:0;height:{{ stageH }}px;overflow:hidden;cursor:{{ cur }}">
+      <div style="position:absolute;left:{{ fx }}px;top:{{ fy }}px;width:{{ fw }}px;height:{{ fh }}px;transform:scale({{ fk }});transform-origin:0 0;pointer-events:none">
+        <div style="position:absolute;left:{{ sh.x }}px;top:{{ sh.y }}px;width:{{ sh.w }}px;height:{{ sh.h }}px;background:#FFFFFF;border:1px solid #16181D;box-shadow:0 18px 50px rgba(22,24,29,.10)"></div>
+        <sc-for list="{{ prints }}" as="t" hint-placeholder-count="8"><div class="pg" style="left:{{ t.x }}px;top:{{ t.y }}px"><span class="l">{{ t.l }}</span><span class="v" style="font-size:{{ t.s }}px">{{ t.v }}</span></div></sc-for>
+        <sc-if value="{{ big }}" hint-placeholder-val="{{ true }}"><svg width="820" height="640" viewBox="0 0 820 640" aria-hidden="true" style="position:absolute;left:240px;top:16px"><path d="M40 116H780M40 384H780M40 508H780M380 140V360" stroke="#D5DAE3" stroke-width="1"></path><path d="M410 236V352H780" fill="none" stroke="#16181D" stroke-width="1.5"></path><path d="M410 346C540 340 640 318 700 272C735 244 757 216 772 178" fill="none" stroke="#16181D" stroke-width="3"></path></svg></sc-if>
+      </div>
+      <canvas class="cv" style="z-index:2" ref="{{ cvBoard }}" role="img" aria-label="{{ boardSay }}"></canvas>
+      <div class="keys"><sc-for list="{{ checks }}" as="k" hint-placeholder-count="7"><button type="button" class="b" onClick="{{ k.go }}">Check: {{ k.name }}</button></sc-for></div>
+      <div class="sr" aria-live="polite">{{ said }}</div>
+      <p style="position:absolute;left:4.4cqw;bottom:22px;max-width:min(300px,40cqw);line-height:1.3;font-size:16px;color:#4C5361;pointer-events:none;display:{{ noteD }}">{{ boardNote }}</p>
+      <a href="Report.dc.html" style="position:absolute;right:4.4cqw;bottom:16px;padding:6px 0;font-weight:600;color:#16181D;text-underline-offset:.25em;opacity:{{ repO }};pointer-events:{{ repP }};transition:opacity .4s;z-index:3;display:{{ noteD }}">See the full report</a>
+    </div>
+  </section>
+
+  <section class="s" ref="{{ secRep }}" style="padding:120px 4.4cqw 96px;user-select:auto">
+    <canvas class="cv" style="z-index:2" ref="{{ cvRep }}" aria-hidden="true"></canvas>
+    <h2 style="margin:0;font-family:'Funnel Display',sans-serif;font-weight:500;font-size:clamp(36px,3.9cqw,66px);line-height:1.03;letter-spacing:-.035em;text-wrap:balance;max-width:14em;margin-bottom:56px">It all comes back as one report.</h2>
+    <div style="max-width:1300px;margin:0 auto">
+<div class="row"><div class="slot " ref="{{ aP0 }}"></div><div class="sheet first"><div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px"><div><span style="font-size:16px;color:#4C5361">Kettle Clinic, the verdict</span><div style="font-family:'Funnel Display',sans-serif;font-weight:600;letter-spacing:-.025em;font-size:clamp(34px,3.6cqw,54px);line-height:1.1;display:flex;align-items:center;gap:14px"><span style="width:26px;height:26px;background:#FFC03D"></span>Conditional</div></div><p style="max-width:22em">Real founder, real customers. Fix two slides, then raise.</p></div></div></div>
+<div class="row"><div class="slot r" ref="{{ aP1 }}"></div><div class="sheet "><div style="font-size:16px;color:#4C5361;margin-bottom:10px">Red flags</div><div style="display:grid;gap:10px;font-family:'Funnel Display',sans-serif;font-weight:600;letter-spacing:-.025em;font-size:clamp(21px,1.9cqw,27px);line-height:1.25"><div>The deck says a $4B market. We found $1.1B.</div><div>The deck says 40% growth. The statements say 12%.</div></div></div></div>
+<div class="row"><div class="slot " ref="{{ aP2 }}"></div><div class="sheet "><div style="font-size:16px;color:#4C5361;margin-bottom:6px">What each agent found</div><div class="ag"><strong style="font-weight:600">Market Intelligence</strong><span class="f">$1.1B market, not $4B</span><span style="display:flex;align-items:center;gap:8px;font-size:16px;white-space:nowrap"><span style="width:12px;height:12px;background:#FF6A3D"></span>Doesn’t hold</span></div><div class="ag"><strong style="font-weight:600">Financial Forensics</strong><span class="f">12% monthly growth, not 40%</span><span style="display:flex;align-items:center;gap:8px;font-size:16px;white-space:nowrap"><span style="width:12px;height:12px;background:#FF6A3D"></span>Doesn’t hold</span></div><div class="ag"><strong style="font-weight:600">Tech Diligence</strong><span class="f">The AI model is rented</span><span style="display:flex;align-items:center;gap:8px;font-size:16px;white-space:nowrap"><span style="width:12px;height:12px;background:#FFC03D"></span>Needs proof</span></div><div class="ag"><strong style="font-weight:600">Risk Radar</strong><span class="f">No plan yet for patient data</span><span style="display:flex;align-items:center;gap:8px;font-size:16px;white-space:nowrap"><span style="width:12px;height:12px;background:#FFC03D"></span>Needs proof</span></div><div class="ag"><strong style="font-weight:600">Traction</strong><span class="f">9 of 12 clinic groups confirmed</span><span style="display:flex;align-items:center;gap:8px;font-size:16px;white-space:nowrap"><span style="width:12px;height:12px;background:#22B573"></span>Holds up</span></div><div class="ag"><strong style="font-weight:600">Founder DNA</strong><span class="f">Ran two clinics, record agrees</span><span style="display:flex;align-items:center;gap:8px;font-size:16px;white-space:nowrap"><span style="width:12px;height:12px;background:#22B573"></span>Holds up</span></div><div class="ag"><strong style="font-weight:600">Business Model</strong><span class="f">Each customer pays back in 6 months</span><span style="display:flex;align-items:center;gap:8px;font-size:16px;white-space:nowrap"><span style="width:12px;height:12px;background:#22B573"></span>Holds up</span></div></div></div>
+<div class="row"><div class="slot r" ref="{{ aP3 }}"></div><div class="sheet last"><div style="font-size:16px;color:#4C5361;margin-bottom:10px">What to fix first</div><ol style="margin:0;padding-left:1.3em;font-family:'Funnel Display',sans-serif;font-weight:600;letter-spacing:-.025em;font-size:clamp(20px,1.7cqw,24px);line-height:1.5"><li>Change $4B to $1.1B</li><li>Show 12%, then prove it</li><li>Write the patient data plan</li></ol></div></div>
+    </div>
+    <p style="position:relative;margin-top:34px;text-align:center"><a href="Report.dc.html" style="font-weight:600;color:#16181D;text-underline-offset:.25em">Read the whole sample report</a></p>
+  </section>
+
+  <section class="s" ref="{{ secDuel }}" style="padding:96px 4.4cqw 104px;user-select:auto">
+    <canvas class="cv" style="z-index:2" ref="{{ cvDuel }}" aria-hidden="true"></canvas>
+    <div style="display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 6cqw;margin-bottom:40px"><h2 style="margin:0;font-family:'Funnel Display',sans-serif;font-weight:500;font-size:clamp(36px,3.9cqw,66px);line-height:1.03;letter-spacing:-.035em;text-wrap:balance;max-width:11em">Seven agents argue. You get one answer.</h2><div style="display:flex;flex-wrap:wrap;gap:0 26px"><sc-for list="{{ fights }}" as="f" hint-placeholder-count="3"><button type="button" class="b tab" onClick="{{ f.pick }}" aria-pressed="{{ f.on }}" style="border-color:{{ f.line }}">{{ f.name }}</button></sc-for></div></div>
+    <div class="duel" aria-live="polite"><div style="background:#FFFFFF;border:1px solid #16181D;padding:26px 30px"><div style="display:flex;align-items:center;gap:10px;font-weight:600"><span style="width:14px;height:14px;background:{{ fac }}"></span>{{ fa }}</div><p style="font-family:'Funnel Display',sans-serif;font-weight:500;font-size:clamp(23px,2.1cqw,31px);line-height:1.2;letter-spacing:-.025em;margin-top:12px">{{ fat }}</p></div><div style="background:#FFFFFF;border:1px solid #16181D;padding:26px 30px"><div style="display:flex;align-items:center;gap:10px;font-weight:600"><span style="width:14px;height:14px;background:{{ fbc }}"></span>{{ fb }}</div><p style="font-family:'Funnel Display',sans-serif;font-weight:500;font-size:clamp(23px,2.1cqw,31px);line-height:1.2;letter-spacing:-.025em;margin-top:12px">{{ fbt }}</p></div></div>
+    <div ref="{{ aV }}" style="height:{{ duelH }}px"></div>
+    <p aria-live="polite" style="position:relative;max-width:34em;margin:0 auto;text-align:center;color:#3C424F">{{ fo }}</p>
+  </section>
+
+  <section class="s" style="padding:96px 4.4cqw 104px;user-select:auto">
+    <div class="seat">
+    <div role="img" aria-label="The UnderLay logo as a solid block chair with a low flame on the seat, and an arrow marked You pointing at it" style="position: relative; width: 100%; max-width: 360px; aspect-ratio: 520 / 690; justify-self: center">
+      <svg viewBox="0 0 520 690" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%"><path d="M82.5 180h120v360h-120z" fill="#16181D"></path><path d="M202.5 420h120v120h-120z" fill="#2F4BFF"></path><path d="M322.5 420h120v120h-120z" fill="#FF6A3D"></path><path d="M322.5 300h120v120h-120z" fill="#22B573"></path></svg>
+      <canvas ref="{{ seatRef }}" width="1040" height="1380" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%"></canvas>
+      <svg viewBox="0 0 520 690" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible">
+        <g fill="none" stroke="#DB3F1D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M104 554C102 592 96 636 86 676"></path><path d="M416 554C419 596 425 638 436 674"></path><path d="M98 626C192 618 316 620 424 628"></path><path d="M366 62C312 58 272 104 263 222"></path><path d="M240 198L263 226L286 202"></path></g>
+        <g class="boilA" fill="none" stroke="#DB3F1D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(4 418)"><path d="M34 122C-6 88 20 54 10 0C38 24 46 54 38 80C48 74 54 62 54 46C76 76 72 106 56 122"></path></g><g transform="translate(516 424) scale(-1 1)"><path d="M34 122C-6 88 20 54 10 0C38 24 46 54 38 80C48 74 54 62 54 46C76 76 72 106 56 122"></path></g></g>
+        <g class="boilB" fill="none" stroke="#DB3F1D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="0"><g transform="translate(5 -9) rotate(.7)"><g transform="translate(4 418)"><path d="M34 122C-6 88 20 54 10 0C38 24 46 54 38 80C48 74 54 62 54 46C76 76 72 106 56 122"></path></g><g transform="translate(516 424) scale(-1 1)"><path d="M34 122C-6 88 20 54 10 0C38 24 46 54 38 80C48 74 54 62 54 46C76 76 72 106 56 122"></path></g></g></g>
+        <text x="380" y="78" font-family="'Funnel Display', sans-serif" font-weight="600" font-size="46" letter-spacing="-1.4" fill="#DB3F1D">You</text>
+      </svg>
+    </div>
+      <div>
+        <h2 style="margin:0;font-family:'Funnel Display',sans-serif;font-weight:500;font-size:clamp(36px,3.9cqw,66px);line-height:1.03;letter-spacing:-.035em;text-wrap:balance">Then practise the hard questions.</h2>
+        <p style="margin:18px 0 34px;max-width:30em;color:#3C424F">HotSeat is an AI investor that has read your report. It asks about the weak spots, so you hear them here first.</p>
+        <p style="font-family:'Funnel Display',sans-serif;font-weight:500;font-size:clamp(25px,2.3cqw,34px);line-height:1.22;letter-spacing:-.02em;max-width:22em">Your deck says 40% growth. Your statements say 12%. Which is right?</p>
+        <div style="display:grid;gap:10px;margin-top:20px;max-width:620px"><sc-for list="{{ tries }}" as="t" hint-placeholder-count="3"><button type="button" class="b ans" onClick="{{ t.go }}" aria-pressed="{{ t.on }}" style="background:{{ t.bg }}!important">{{ t.text }}</button></sc-for></div>
+        <p aria-live="polite" style="min-height:58px;margin-top:18px;font-size:21px;line-height:1.35;max-width:30em">{{ backTalk }}</p>
+        <a class="go" href="HotSeat.dc.html" style="display:inline-flex;align-items:center;min-height:56px;margin-top:10px;padding:0 28px;background:#16181D;color:#FFFFFF;font-weight:600;text-decoration:none;border-radius:4px">Take the seat</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" ref="{{ secAsk }}" style="padding:96px 4.4cqw 72px;user-select:auto">
+    <h2 style="margin:0;font-family:'Funnel Display',sans-serif;font-weight:500;font-size:clamp(36px,3.9cqw,66px);line-height:1.03;letter-spacing:-.035em;text-wrap:balance;margin-bottom:48px">Fair questions</h2>
+    <div class="ask"><div style="border-top:1px solid #16181D;padding-top:18px"><h3 style="margin:0 0 6px;font-family:'Funnel Display',sans-serif;font-weight:600;font-size:25px;letter-spacing:-.02em">What happens to my deck?</h3><p style="max-width:30em;color:#3C424F">[YOUR ANSWER: where decks are stored, who can open them, when they’re deleted]</p></div><div style="border-top:1px solid #16181D;padding-top:18px"><h3 style="margin:0 0 6px;font-family:'Funnel Display',sans-serif;font-weight:600;font-size:25px;letter-spacing:-.02em">Can the agents be wrong?</h3><p style="max-width:30em;color:#3C424F">Yes. Every finding shows how sure the agent is and where it looked, and you can mark one as wrong.</p></div><div style="border-top:1px solid #16181D;padding-top:18px"><h3 style="margin:0 0 6px;font-family:'Funnel Display',sans-serif;font-weight:600;font-size:25px;letter-spacing:-.02em">What does it cost?</h3><p style="max-width:30em;color:#3C424F">Nothing. UnderLay is an early version, and everything in it is free.</p></div><div style="border-top:1px solid #16181D;padding-top:18px"><h3 style="margin:0 0 6px;font-family:'Funnel Display',sans-serif;font-weight:600;font-size:25px;letter-spacing:-.02em">How long does it take?</h3><p style="max-width:30em;color:#3C424F">About 20 minutes with a deck. You can watch the agents work while you wait.</p></div><div style="border-top:1px solid #16181D;padding-top:18px"><h3 style="margin:0 0 6px;font-family:'Funnel Display',sans-serif;font-weight:600;font-size:25px;letter-spacing:-.02em">Is it only for founders?</h3><p style="max-width:30em;color:#3C424F">No. Investors can use the same report to check a pitch before a meeting.</p></div><div style="border-top:1px solid #16181D;padding-top:18px"><h3 style="margin:0 0 6px;font-family:'Funnel Display',sans-serif;font-weight:600;font-size:25px;letter-spacing:-.02em">Will it tell me to invest?</h3><p style="max-width:30em;color:#3C424F">No. It shows what holds up and what doesn’t. The decision stays with you.</p></div></div>
+  </section>
+
+  <section class="s" ref="{{ secTurn }}" style="padding:96px 0 40px;user-select:auto">
+    <canvas class="cv" style="z-index:2" ref="{{ cvTurn }}" aria-hidden="true"></canvas>
+    <div style="position:relative;padding:0 4.4cqw;display:flex;flex-wrap:wrap;gap:28px 6cqw;align-items:end;justify-content:space-between"><h2 style="margin:0;font-family:'Funnel Display',sans-serif;font-weight:500;font-size:clamp(36px,3.9cqw,66px);line-height:1.03;letter-spacing:-.035em;text-wrap:balance;max-width:11em">Put your own pitch on the board.</h2><div style="flex:0 1 580px"><div class="cmp f">
+        <input class="in" type="text" maxlength="18" aria-label="Your startup’s name" placeholder="Your startup’s name" value="{{ typed }}" onInput="{{ type }}" onChange="{{ type }}" onKeyDown="{{ enter }}" style="flex:1;min-width:0;min-height:56px;font:inherit;color:inherit;border:0;background:none;padding:0 20px">
+        <label class="up" style="display:flex;align-items:center;gap:10px;min-height:56px;padding:0 20px;font-weight:600;white-space:nowrap;transition:background .2s"><svg width="15" height="18" viewBox="0 0 15 18" fill="none" stroke="#16181D" stroke-width="1.8" aria-hidden="true"><path d="M7.5 13V2M3 6.5L7.5 2L12 6.5M1 17H14"></path></svg><span style="overflow:hidden;text-overflow:ellipsis;max-width:11em">{{ upText }}</span><input type="file" accept=".pdf,.ppt,.pptx,.key" onChange="{{ pick }}" style="position:absolute;width:1px;height:1px;opacity:0"></label>
+        <a class="b go" href="Running.dc.html" onClick="{{ run }}" style="display:flex;align-items:center;justify-content:center;text-decoration:none;border-radius:0 2px 2px 0;min-height:56px;background:#16181D;color:#FFFFFF;font-weight:600;padding:0 26px;text-align:center">Evaluate</a>
+      </div></div></div>
+    <canvas ref="{{ cvWord }}" role="img" aria-label="{{ wordSay }}" onPointerMove="{{ stir }}" onPointerLeave="{{ calm }}" style="display:block;width:100%;height:336px;margin-top:36px"></canvas>
+    <p style="position:relative;padding:0 4.4cqw;font-size:16px;color:#3C424F">Agents mark it up. The decision stays with you.</p>
+  </section>
+
+  <div style="position:sticky;bottom:0;z-index:6;height:0;pointer-events:none"><div style="position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center"><div class="tray" role="toolbar" aria-label="Whiteboard markers" style="opacity:{{ trayO }};transform:translateY({{ trayY }}px);visibility:{{ trayV }};pointer-events:auto;display:flex;align-items:flex-end;background:#FFFFFF;border:1px solid #16181D;border-radius:4px;padding:0 10px;height:52px;box-shadow:0 8px 24px rgba(22,24,29,.12)">
+    <span class="hint" style="align-self:center;font-size:16px;color:#3C424F;padding:0 14px 0 6px;white-space:nowrap">{{ hint }}</span>
+    <div style="display:flex;align-items:flex-end;height:52px;clip-path:inset(-40px 0 0 0)"><sc-for list="{{ pens }}" as="p" hint-placeholder-count="4"><button type="button" class="b pen" onClick="{{ p.pick }}" aria-pressed="{{ p.on }}" aria-label="{{ p.say }}" style="transform:translateY({{ p.y }}px)"><svg width="18" height="58" viewBox="0 0 18 58" aria-hidden="true"><path d="M7 0h4l2 9H5z" fill="{{ p.c }}"></path><path d="M3 9h12v11H3z" fill="{{ p.c }}"></path><path d="M2.5 20h13v38h-13z" fill="#FFFFFF" stroke="#16181D" stroke-width="1.5"></path><path d="M3 30h12v7H3z" fill="{{ p.c }}"></path></svg></button></sc-for>
+    <button type="button" class="b pen" onClick="{{ rub }}" aria-pressed="{{ rubOn }}" aria-label="Eraser" style="width:68px;transform:translateY({{ rubY }}px)"><svg width="50" height="38" viewBox="0 0 50 38" aria-hidden="true"><path d="M1 1h48v18H1z" fill="#2F4BFF" stroke="#16181D" stroke-width="1.5"></path><path d="M1 19h48v18H1z" fill="#C9CFDA" stroke="#16181D" stroke-width="1.5"></path></svg></button></div>
+    <button type="button" class="b nav" onClick="{{ wipe }}" style="align-self:center;font-size:16px;font-weight:600;padding:8px 6px 8px 12px;white-space:nowrap">Wipe</button>
+  </div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6049}}'>
+const HAND = {"A":[65,[48,-31,41,-45,36,-56,32,-58,30,-58,28,-56,21,-40,18,-30,17,-23,8,-6,5,-4],[17,-22,23,-23,38,-28,48,-30,50,-29,56,0]],"B":[63,[24,-35,30,-39,36,-40,47,-36,52,-32,54,-30,55,-26,54,-21,51,-16,46,-12,38,-8,24,-3,15,-3,14,-8,9,-59,10,-63,12,-64,20,-65,31,-64,36,-63,40,-61,42,-57,42,-53,36,-40]],"C":[71,[47,-56,41,-62,38,-63,34,-63,27,-61,18,-52,13,-43,10,-30,11,-20,14,-11,18,-6,23,-2,28,0,35,0,41,-1,52,-5,59,-9,66,-16]],"D":[69,[7,-72,12,-72,16,-71,22,-68,25,-65,31,-64,39,-59,46,-54,52,-48,57,-38,58,-34,58,-29,55,-23,51,-18,44,-10,36,-5,31,-3,24,-1,22,-3,21,-6,22,-12,23,-61,24,-66]],"E":[58,[10,-66,21,-64,51,-66],[18,-64,15,-29,15,-17,18,-10,22,-5,28,-4,35,-5,51,-13],[16,-32,27,-34,36,-37,41,-39,45,-42]],"F":[53,[45,-68,41,-70,33,-71,18,-65,14,-62,13,-36,10,2],[13,-34,40,-38,46,-38]],"G":[66,[48,-60,36,-55,30,-50,23,-44,13,-30,11,-25,11,-19,12,-14,15,-9,20,-4,27,-3,33,-3,42,-7,50,-12,55,-17,58,-24,58,-27,56,-28,49,-29,30,-28,24,-29]],"H":[65,[12,-68,13,-62,12,-46,8,-4],[12,-35,49,-38],[46,-60,48,-53,50,-40,49,-29,50,-1,52,4],[50,-39,57,-38]],"I":[53,[8,-53,10,-56,17,-59,39,-61,45,-61],[6,-6,11,-5,23,-6,46,-12],[22,-59,26,-38,26,-7]],"J":[58,[33,-63,34,-44,34,-15,33,-8,30,-4,23,-4,10,-5,4,-8],[14,-62,18,-61,35,-64,51,-65]],"K":[70,[8,-66,10,-58,12,-34,13,-32,12,-25,12,-10,10,-3],[50,-60,29,-42,25,-35,13,-32],[25,-35,30,-30,42,-20,53,-13,67,-6]],"L":[62,[5,-73,10,-65,12,-58,12,-19,14,-9,16,-3,20,0,25,0,57,-6]],"M":[88,[8,-9,12,-35,13,-63,15,-64,19,-62,26,-51,35,-34,39,-31,40,-32,42,-33,47,-49,51,-56,55,-61,58,-62,62,-61,64,-60,69,-48,73,-36,81,-1]],"N":[67,[55,-64,56,-52,56,-16,56,-11,54,-10,50,-12,28,-43,21,-50,17,-51,14,-49,13,-39,9,-7,10,-4]],"O":[68,[42,-64,32,-65,25,-63,19,-56,14,-45,11,-34,11,-28,12,-17,13,-13,16,-9,23,-5,31,-4,37,-6,42,-9,50,-18,56,-29,57,-40,55,-50,48,-60,42,-64]],"P":[60,[28,-34,31,-35,40,-43,48,-52,53,-62,54,-66,53,-70,50,-72,46,-73,35,-72,23,-67,17,-63,14,-59,13,-56,13,-35,10,3]],"Q":[74,[13,-63,13,-55,10,-50,11,-44,13,-34,16,-25,19,-20,23,-16,29,-14,35,-13,40,-13,45,-15,50,-19,54,-24,58,-30,60,-38,62,-46,60,-54,56,-60,50,-65,41,-68,35,-69,31,-67,20,-58,13,-55],[22,-4,25,-3,61,-7,66,-7]],"R":[58,[11,-5,10,-18,10,-56,12,-59,16,-62,25,-66,30,-66,35,-65,38,-62,40,-57,40,-51,37,-42,25,-22,24,-18,25,-15,28,-11,34,-8,44,-5,52,-5]],"S":[55,[46,-51,46,-55,42,-58,33,-60,28,-59,21,-58,12,-53,10,-50,8,-46,10,-39,14,-34,42,-18,44,-16,45,-12,44,-9,37,-6,21,-3,10,-4,8,-6,7,-8]],"T":[58,[5,-67,12,-66,23,-66,54,-71],[30,-67,32,1],[28,-76,29,-68]],"U":[65,[10,-53,9,-46,9,-32,11,-20,14,-12,18,-7,23,-5,28,-4,35,-6,42,-11,48,-18,52,-24,54,-35,54,-44,52,-56,50,-61,44,-69]],"V":[65,[60,-81,38,-18,34,-9,32,-7,29,-7,26,-9,6,-48]],"W":[91,[2,-54,8,-45,24,-13,26,-9,30,-8,33,-10,43,-41,44,-43,47,-44,50,-43,53,-40,61,-25,71,-12,76,-10,79,-12,80,-19,84,-64]],"X":[63,[4,-56,50,-12,55,-8,58,-6],[26,-34,8,-9],[56,-61,27,-34]],"Y":[65,[5,-61,9,-59,38,-36],[59,-74,56,-70,40,-38,37,-35,36,-30,25,-8,21,3,21,6]],"Z":[75,[8,-61,24,-60,51,-60,53,-59,54,-58,54,-53,52,-49,25,-13,23,-7,23,-6,32,-7,70,-12]],"a":[51,[8,-39,19,-40,27,-39,29,-37,27,-32,15,-20,9,-12,8,-6,10,-2,14,0,18,0,24,-5,30,-11,34,-13],[35,-26,34,-13,40,-4,44,-1]],"b":[49,[8,-74,13,-30,16,-25,16,-9],[16,-26,20,-29,26,-38,30,-42,35,-42,37,-41,39,-38,41,-31,41,-23,39,-11,36,-6,33,-2,29,2,26,3]],"c":[41,[32,-35,30,-39,26,-40,22,-40,16,-37,11,-32,9,-28,7,-21,8,-17,9,-13,12,-9,15,-5,19,-3,24,-2,27,-2,30,-4,35,-8]],"d":[46,[34,-41,30,-43,23,-43,18,-41,14,-39,9,-32,8,-20,9,-14,10,-9,13,-5,17,-5,20,-5,22,-7,26,-12,30,-20,33,-23],[36,-68,34,-24,36,-20,36,-8,38,-3]],"e":[49,[13,-25,11,-22,16,-22,30,-30,33,-33,35,-36,35,-39,34,-42,30,-43,24,-42,20,-40,16,-36,11,-27,10,-20,11,-15,12,-12,15,-8,22,-3,32,-3,43,-5],[13,-25,13,-25]],"f":[43,[4,-30,17,-33,37,-35],[33,-65,30,-70,25,-72,21,-70,17,-65,15,-61,14,-52,15,-33],[16,-32,22,2,22,7,21,14]],"g":[43,[29,-22,25,-20,18,-11,15,-9,12,-9,10,-10,8,-13,7,-18,8,-24,12,-32,20,-40,23,-41,27,-40,28,-39,30,-35,29,-23,31,-17,35,9,33,26,30,31,28,33,25,33,20,30,14,22]],"h":[50,[8,-58,9,-52,10,-24,11,-14,14,-12,17,-14,27,-30,29,-32,31,-32,33,-30,40,-7,44,-2]],"i":[23,[10,-31,11,-13,12,0],[11,-48,17,-42]],"j":[34,[21,-36,21,-32,24,-18,25,-3,24,8,22,18,18,24,16,25,13,25,7,22,4,18,3,15],[18,-50,22,-50]],"k":[50,[15,-63,11,-27,11,-14,9,-10,7,-4],[11,-22,17,-24,25,-33,33,-40,38,-41,40,-38,37,-30,29,-20,17,-12,10,-13],[17,-12,20,-8,24,-6,37,-3,44,-3]],"l":[25,[8,-71,9,-67,10,-60,14,-12,16,-1]],"m":[80,[8,-41,9,-11,10,-7,11,-6,13,-5,16,-8,30,-31,33,-33,35,-32,40,-12,41,-11,43,-10,47,-13,55,-31,60,-33,62,-33,63,-31,72,-5]],"n":[50,[8,-29,11,-11,13,-9,18,-11,22,-22,26,-27,31,-29,34,-28,36,-25,38,-18,42,2]],"o":[43,[24,-37,19,-37,16,-35,12,-30,8,-22,8,-16,9,-11,12,-7,18,-5,24,-5,29,-9,32,-13,34,-20,34,-26,33,-30,28,-35,24,-37]],"p":[40,[12,-46,13,-38,14,24],[13,-39,19,-39,26,-38,29,-34,31,-30,29,-22,26,-18,20,-12,14,-10]],"q":[55,[43,-29,39,-33,35,-35,23,-36,16,-34,9,-30,7,-28,6,-25,7,-21,10,-18,15,-17,30,-17,33,-16,35,-14,38,-9,38,-1,37,14,35,22],[12,7,29,2,38,1],[39,-1,49,-4]],"r":[42,[6,-36,7,-31,8,-23,9,-20,9,-4],[36,-46,28,-42,22,-38,18,-32,14,-23,9,-20]],"s":[44,[40,-38,35,-42,30,-44,24,-44,18,-41,16,-37,18,-30,22,-24,34,-14,35,-10,35,-7,32,-4,24,-1,13,1,4,1]],"t":[59,[2,-44,14,-46,22,-46],[26,-68,24,-60,22,-36,23,-26,26,-16,32,-8,39,-2,44,0,50,0,54,-2],[23,-46,44,-47,48,-46]],"u":[45,[8,-35,7,-30,8,-20,10,-12,14,-7,17,-6,21,-7,28,-12,32,-17,36,-19],[36,-31,37,-28,36,-20,38,-17,40,-2]],"v":[46,[8,-36,13,-29,22,-11,26,-9,29,-12,36,-31,40,-40]],"w":[69,[8,-38,10,-35,12,-30,18,-7,21,-5,24,-5,27,-9,31,-21,33,-24,32,-29],[33,-23,37,-20,45,-8,48,-6,50,-6,52,-8,56,-15,63,-34]],"x":[57,[45,-42,26,-24,25,-20,13,-6,10,-4,8,-3],[11,-39,26,-24],[26,-21,32,-17,50,-2,54,0]],"y":[47,[6,-46,16,-33,22,-28,26,-25,34,-25],[38,-44,39,-38,35,-25,33,-15,24,29]],"z":[49,[10,-40,19,-41,28,-40,34,-37,36,-34,35,-31,33,-28,17,-17,9,-9,7,-5,8,-2,12,-1,16,-2,39,-5,44,-7]],"0":[56,[34,-58,30,-59,26,-55,19,-53,15,-48,12,-42,10,-28,10,-18,13,-8,16,-5,18,-4,25,-4,32,-8,41,-18,45,-28,46,-40,45,-48,41,-54,34,-58],[27,-55,30,-52]],"1":[45,[8,-47,12,-49,26,-62,30,-63,32,-62,32,-32,31,7]],"2":[49,[8,-64,22,-69,31,-69,34,-68,37,-66,39,-60,38,-56,33,-44,24,-30,10,-11,9,-8,9,-5,11,-4,18,-3,43,-5]],"3":[45,[12,-64,31,-66,36,-66,38,-65,38,-62,37,-59,22,-44,20,-39,21,-38,30,-36,34,-35,37,-31,38,-24,34,-15,25,-4,17,2,7,6]],"4":[58,[29,-65,23,-61,14,-47,8,-36,6,-24,7,-19,11,-17,16,-18,30,-21],[33,-72,31,-70,30,-65,30,-24,32,-4,34,6],[31,-22,50,-26,54,-25]],"5":[60,[16,-39,28,-43,32,-43,36,-42,39,-38,41,-32,41,-21,39,-15,36,-9,30,-2,18,3,13,3,8,2],[52,-70,27,-64,20,-61,18,-58,16,-38,13,-33]],"6":[51,[28,-62,19,-51,13,-39,10,-25,11,-17,12,-13,15,-11,18,-8,26,-6,31,-7,37,-10,40,-14,42,-17,42,-21,40,-25,36,-26,32,-26,24,-21,16,-11]],"7":[61,[10,-66,27,-66,49,-65,50,-65,51,-63,49,-57,16,0,14,5,14,10]],"8":[56,[22,-46,20,-40,11,-26,10,-19,10,-12,12,-7,16,-4,23,-2,28,-2,35,-4,40,-8,44,-14,46,-21,45,-29,43,-35,39,-40,34,-44,32,-47],[34,-67,26,-67,18,-62,14,-57,14,-54,14,-51,22,-46,32,-47,39,-54,41,-59,39,-63,34,-67]],"9":[49,[24,-28,15,-31,12,-34,10,-36,8,-41,8,-48,11,-57,13,-61,18,-64,22,-65,28,-64,32,-61,36,-56,38,-46,36,-36,26,-16,15,-2,12,1,8,2]],"$":[59,[28,-64,20,-62,14,-57,12,-52,13,-47,15,-44,20,-42,24,-41,28,-39,39,-36,45,-34,48,-30,49,-24,47,-19,43,-16,33,-13,24,-12],[9,-19,14,-15,24,-13],[30,-76,30,-67,28,-63,26,-42,25,-38,24,-18,24,-3,26,7,28,10],[30,-67,39,-68,45,-66]],"%":[77,[70,-71,38,-35,10,4],[32,-61,24,-61,19,-58,16,-56,15,-53,14,-50,15,-46,18,-42,22,-41,25,-41,31,-46,34,-51,34,-56,34,-59,32,-61],[58,-28,55,-28,51,-27,48,-25,45,-22,42,-15,43,-11,44,-8,48,-7,51,-7,54,-9,57,-12,60,-16,60,-22,60,-25,58,-28]],".":[21,[11,-5,9,-3]],",":[22,[16,-7,13,-5,11,-1,6,13,5,18]],"?":[46,[9,-58,9,-61,11,-64,23,-70,27,-71,32,-70,34,-68,36,-65,37,-60,36,-54,34,-48,24,-28,22,-23,23,-20],[20,-3,23,-3]],"!":[28,[12,-74,14,-66,15,-45,14,-27,12,-13],[12,4,12,5]],"'":[22,[10,-68,10,-54,10,-46]],"’":[24,[9,-69,13,-63,14,-57,12,-52,8,-48]],"“":[36,[12,-69,10,-64,8,-58,9,-50,11,-46],[27,-70,23,-65,22,-57,22,-50,25,-46]],"”":[38,[8,-71,11,-69,13,-62,13,-54,11,-46],[24,-72,27,-66,29,-57,28,-51,26,-48]],"-":[45,[7,-23,33,-22,38,-22]],"+":[67,[10,-27,24,-32,33,-34,37,-35,60,-36],[32,-57,34,-48,35,-32,35,-18,34,-3]],":":[27,[12,-54,12,-48],[12,-16,18,-15]],"/":[44,[34,-69,10,8]],"&":[57,[20,-30,16,-33,10,-41,8,-45,8,-50,10,-55,15,-60,22,-65,27,-67,30,-67,32,-65,33,-60,22,-32,18,-26,13,-14,12,-9,14,-4,16,-2,22,-1,26,-2,32,-5,35,-9,42,-20,46,-33],[20,-28,38,-19,41,-16,48,-14]],"(":[43,[31,-63,25,-60,18,-54,14,-48,11,-43,10,-37,10,-27,12,-18,18,-9,27,0,34,4,38,6]],")":[36,[12,-72,22,-60,26,-52,28,-46,28,-34,26,-22,20,-10,12,0,7,6,4,8]],"×":[61,[8,-55,14,-50,25,-36,34,-26,56,-13],[50,-48,23,-20,18,-18]],"=":[64,[12,-23,55,-22],[14,-38,47,-38,54,-36]]," ":[27]};
+const INK = { k: '#16181D', b: '#2F4BFF', g: '#138A52', r: '#DB3F1D', o: '#B86E00' };
+const SQ = { ok: '#22B573', ask: '#FFC03D', no: '#FF6A3D', work: '#2F4BFF' };
+// A small pixel fire: each cell passes its heat upwards, drifting sideways and cooling as it goes.
+class Fire {
+  constructor(w, h, source, solid) { this.w = w; this.h = h; this.source = source; this.solid = solid; this.heat = new Uint8Array(w * h); this.seed = 7; for (let i = 0; i < 70; i++) this.step(); }
+  rand() { this.seed = (this.seed * 16807) % 2147483647; return this.seed / 2147483647; }
+  step() {
+    const { w, h, heat } = this;
+    for (let y = 1; y < h; y++) for (let x = 0; x < w; x++) {
+      const v = heat[y * w + x], r = Math.floor(this.rand() * 3), to = Math.min(w - 1, Math.max(0, x + 1 - r));
+      const at = (y - 1) * w + (v ? to : x);
+      heat[at] = v ? Math.max(0, v - (r === 1 ? 1 : 0)) : 0;
+    }
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const s = this.source(x, y);
+      if (s) heat[y * w + x] = Math.max(1, s - (this.rand() < .35 ? 1 : 0)); else if (this.solid(x, y)) heat[y * w + x] = 0;
+    }
+  }
+}
+// The logo as a chair: three blocks of 16 small pixels wide, starting at column 11, row 24.
+const chair = (x, y) => {
+  if (x < 11 || x > 58 || y < 24 || y > 71) return null;
+  if (x < 27) return '#16181D';
+  if (y > 55) return x < 43 ? 1 : 1;
+  return x > 42 && y > 39 ? 1 : null;
+};
+// Hottest in the middle of each surface, so the flames rise to a point.
+const peak = (x, from, to, low, high) => (x < from || x > to ? 0 : Math.round(low + (high - low) * Math.sin(Math.PI * (x - from + .5) / (to - from + 1))));
+const chairHeat = (x, y) => (y === 56 ? peak(x, 27, 42, 1, 6) : 0);
+class Component extends DCLogic {
+  state = { typed: '', name: 'Kettle Clinic', deck: '', tool: 'b', armed: true, vh: 820, bw: 1440, hq: 0, tall: false, small: false, pct: 12, over: false, said: '', repOn: false, zone: '', growSay: '', fight: 0, tryN: -1 };
+  SECS = ['hero', 'board', 'rep', 'duel', 'turn']; ops = { hero: [], board: [], rep: [], duel: [], turn: [] };
+  U = {}; trig = {}; dirty = {}; auto = 0; resp = null; clock = 0; cache = {}; ht = 0; wordT = 0; C = SQ;
+  AG = [['Market Intelligence', '$4B market', 'no', 41, '$1.1B', 'is counting real buyers'], ['Founder DNA', 'Ran two clinics', 'ok', 82, '', 'is reading the public record'], ['Financial Forensics', '40% growth', 'no', 44, '12%', 'is comparing the deck to the statements'], ['Business Model', '$99 a month', 'ok', 78, '', 'is rebuilding the margins'], ['Tech Diligence', 'Our own AI', 'ask', 57, 'rented', 'is looking for the AI model'], ['Traction', '12 customers', 'ok', 74, '9 found', 'is matching customers'], ['Risk Radar', 'No legal risk', 'ask', 59, 'plan?', 'is checking health rules']].map((a, i) => ({ n: a[0], claim: a[1], v: a[2], score: a[3], note: a[4], act: a[5], s: 1.4 + i * 1.6, e: 2.5 + i * 1.6 }));
+  keep = (k) => { this.fns = this.fns || {}; if (!this.fns[k]) this.fns[k] = (el) => { if (el) this[k] = el; }; return this.fns[k]; };
+  still() { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  componentDidMount() {
+    this.dead = false; if (window.matchMedia && window.matchMedia('(hover: none)').matches) this.setState({ armed: false });
+    this.fire = new Fire(69, 92, chairHeat, (x, y) => !!chair(x, y)); this.loopOn();
+  }
+  componentWillUnmount() { this.dead = true; cancelAnimationFrame(this.raf); }
+  loopOn() { let last = performance.now(); const loop = (now) => { if (this.dead) return; const dt = Math.min(0.05, (now - last) / 1000); last = now; try { this.frame(dt); if (this.after) this.after(dt); } catch (e) { if (!this.told) { this.told = 1; console.error(e); } } this.raf = requestAnimationFrame(loop); }; this.raf = requestAnimationFrame(loop); }
+  after(dt) {
+    this.fireT = (this.fireT || 9) + dt; const el = this.seat; if (!el || this.fireT < 0.13 || (this.fireOn && this.still())) return; this.fireT = 0.0001; this.fireOn = true; const b = el.getBoundingClientRect(); if (b.bottom < 0 || b.top > el.ownerDocument.defaultView.innerHeight) return;
+    this.fire.step(); const c = el.getContext('2d'), f = this.fire; c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, 520, 690); f.heat.forEach((v, i) => { const x = i % f.w, y = Math.floor(i / f.w); if (!v || chair(x, y)) return; c.fillStyle = v > 4 ? '#FFC03D' : v > 2 ? '#FF6A3D' : '#DB3F1D'; c.fillRect(x * 7.5, y * 7.5, 6.7, 6.7); });
+  }
+  rnd(n) { const x = Math.sin(n * 91.7 + 13.3) * 43758.5453; return x - Math.floor(x); }
+  smooth(p) {
+    for (let it = 0; it < 2; it++) { const q = [p[0]]; for (let i = 1; i < p.length - 1; i++) { const a = p[i - 1], b = p[i], c = p[i + 1], ux = b[0] - a[0], uy = b[1] - a[1], vx = c[0] - b[0], vy = c[1] - b[1], cos = (ux * vx + uy * vy) / ((Math.hypot(ux, uy) * Math.hypot(vx, vy)) || 1); if (cos < 0.35) q.push(b); else { q.push([b[0] - ux * 0.25, b[1] - uy * 0.25], [b[0] + vx * 0.25, b[1] + vy * 0.25]); } } q.push(p[p.length - 1]); p = q; }
+    return p;
+  }
+  st(p, c, w, who) { p = p.length > 2 ? this.smooth(p) : p; let L = 0; const cum = [0]; for (let i = 1; i < p.length; i++) { L += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); cum.push(L); } return { p: p, cum: cum, len: Math.max(L, 3), c: INK[c] || c, w: w, who: who }; }
+  wide(t, s) { let x = 0; for (const ch of t) x += (HAND[ch] || HAND[' '])[0]; return x * s / 100; }
+  T(t, x, y, s, c, o) { o = o || {}; const w = this.wide(t, s); if (o.max && w > o.max) s *= o.max / w; const W = this.wide(t, s); if (o.a === 'c') x -= W / 2; if (o.a === 'r') x -= W; const out = []; let i = 0; for (const ch of t) { const g = HAND[ch] || HAND[' '], dy = (this.rnd(i + s) - 0.5) * s * 0.05, ro = (this.rnd(i * 3 + s) - 0.5) * 0.05; for (let k = 1; k < g.length; k++) { const f = g[k], p = []; for (let j = 0; j < f.length; j += 2) p.push([x + (f[j] - f[j + 1] * ro) * s / 100, y + dy + (f[j + 1] + f[j] * ro) * s / 100]); out.push(this.st(p, c, o.w || Math.max(2.4, s * 0.072), o.who)); } x += g[0] * s / 100; i++; } return out; }
+  L(a, c, w, who) { const p = []; for (let i = 0; i < a.length; i += 2) p.push([a[i], a[i + 1]]); if (p.length === 2) { const m = [(p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2], d = Math.hypot(p[1][0] - p[0][0], p[1][1] - p[0][1]), b = (this.rnd(a[0] + a[3]) - 0.5) * Math.min(7, d * 0.03); p.splice(1, 0, [m[0] + b, m[1] + b]); } return [this.st(p, c, w, who)]; }
+  O(x, y, rx, ry, c, w, who) { const p = []; for (let i = 0; i <= 30; i++) { const t = -2.2 + i / 30 * 6.75, k = 1 + (i / 30 - 0.5) * 0.09; p.push([x + Math.cos(t) * rx * k, y + Math.sin(t) * ry * k]); } return [this.st(p, c, w, who)]; }
+  tick(x, y, s, c, who) { return this.L([x, y, x + s * 0.32, y + s * 0.38, x + s, y - s * 0.62], c, s * 0.13, who); }
+  arrow(a, c, w, who) { const n = a.length, x = a[n - 2], y = a[n - 1], an = Math.atan2(y - a[n - 3], x - a[n - 4]), h = 20; return this.L(a, c, w, who).concat(this.L([x - Math.cos(an - 0.5) * h, y - Math.sin(an - 0.5) * h, x, y, x - Math.cos(an + 0.5) * h, y - Math.sin(an + 0.5) * h], c, w, who)); }
+  dash(a, c, w) { const o = []; for (let i = 0; i + 3 < a.length; i += 2) { const dx = a[i + 2] - a[i], dy = a[i + 3] - a[i + 1], d = Math.hypot(dx, dy), n = Math.max(1, Math.round(d / 22)); for (let j = 0; j < n; j++) { const s = j / n, e = (j + 0.58) / n; o.push(this.st([[a[i] + dx * s, a[i + 1] + dy * s], [a[i] + dx * e, a[i + 1] + dy * e]], c, w)); } } return o; }
+  claims() {
+    const N = ['Market Intelligence', 'Financial Forensics', 'Traction', 'Founder DNA', 'Business Model', 'Tech Diligence', 'Risk Radar'], S = this.state.small, T = this.T.bind(this), L = this.L.bind(this), O = this.O.bind(this);
+    const say = ['$1.1B market, not $4B', 'Growth is 12%, not 40%', '9 of 12 clinic groups confirmed', 'Public record agrees', 'Each customer pays back in 6 months', 'The AI model is rented', 'No patient data plan'], name = ['$4B market', '40% a month', '12 clinic groups', 'Ran two clinics', '$99 a month', 'Our own AI', 'No legal risk'], col = ['r', 'r', 'g', 'g', 'g', 'o', 'o'];
+    if (S) { const note = ['$1.1B. No hospitals.', '12%, say the statements', '9 confirmed', 'record agrees', 'pays back in 6 months', 'rented. forms are yours', 'where’s the data plan?'];
+      return name.map((n, i) => { const y = 136 + i * 78, w = n.length * 12.6, c = col[i], a = N[i]; let m = T(note[i], 40, y + 33, 25, c, { who: a, max: 310 }); if (c === 'r') m = L([26, y - 7, 36 + w, y - 11], c, 3.5, a).concat(m); if (c === 'g') m = this.tick(48 + w, y - 6, 24, c, a).concat(m); if (c === 'o') m = L([30, y + 6, 30 + w * 0.33, y + 3, 30 + w * 0.66, y + 7, 30 + w, y + 4], c, 3.5, a).concat(m); return { id: i, name: n, say: say[i], who: a, box: [20, y - 34, w + 40, 56], mark: m }; }); }
+    const v = [
+      { box: [270, 160, 330, 190], mark: L([272, 268, 448, 246], 'r', 6, N[0]).concat(T('$1.1B', 52, 236, 56, 'r', { who: N[0] }), T('hospitals don’t', 52, 276, 27, 'r', { who: N[0] }), T('buy this', 52, 308, 27, 'r', { who: N[0] }), this.arrow([190, 222, 226, 226, 262, 240], 'r', 3.5, N[0])) },
+      { box: [640, 160, 390, 215], mark: L([644, 208, 812, 198], 'r', 5, N[1]).concat(L([652, 361, 780, 354, 900, 338, 1008, 312], 'r', 4.5, N[1]), T('12%', 1084, 262, 56, 'r', { who: N[1] }), T('say the', 1086, 300, 27, 'r', { who: N[1] }), T('statements', 1086, 330, 27, 'r', { who: N[1] }), this.arrow([1080, 282, 1052, 290, 1020, 306], 'r', 3.5, N[1])) },
+      { box: [270, 410, 230, 100], mark: this.tick(496, 470, 30, 'g', N[2]).concat(T('9 confirmed', 66, 454, 28, 'g', { who: N[2] }), T('3 not found', 66, 486, 28, 'g', { who: N[2] }), L([232, 468, 264, 466], 'g', 3, N[2])) },
+      { box: [545, 410, 230, 100], mark: this.tick(752, 470, 30, 'g', N[3]).concat(T('record agrees', 552, 510, 26, 'g', { who: N[3] })) },
+      { box: [810, 410, 220, 100], mark: this.tick(992, 470, 30, 'g', N[4]).concat(T('pays back', 1086, 454, 28, 'g', { who: N[4] }), T('in 6 months', 1086, 486, 28, 'g', { who: N[4] })) },
+      { box: [270, 535, 330, 100], mark: L([280, 602, 310, 597, 340, 604, 372, 597, 412, 602], 'o', 4, N[5]).concat(T('rented. the', 66, 574, 28, 'o', { who: N[5] }), T('forms are', 66, 606, 28, 'o', { who: N[5] }), T('the asset', 66, 638, 28, 'o', { who: N[5] }), L([192, 590, 262, 590], 'o', 3, N[5])) },
+      { box: [670, 535, 330, 100], mark: O(772, 586, 100, 30, 'o', 4, N[6]).concat(T('where’s the', 1086, 574, 28, 'o', { who: N[6] }), T('patient data', 1086, 606, 28, 'o', { who: N[6] }), T('plan?', 1086, 638, 28, 'o', { who: N[6] }), L([1078, 588, 884, 588], 'o', 3, N[6])) }
+    ];
+    return v.map((q, i) => ({ ...q, id: i, name: name[i], say: say[i], who: N[i] }));
+  }
+  sum(s) { return s.reduce((n, q) => n + q.len, 0); }
+  span(list, a, b) { const w = list.map((s) => Math.pow(this.sum(s), 0.6)), t = w.reduce((x, y) => x + y, 0); let p = a; return w.map((v) => { const r = [p, p + v / t * (b - a)]; p = r[1]; return r; }); }
+  build(sec) {
+    const s = this.state, S = s.small, T = this.T.bind(this), L = this.L.bind(this), g = [], wd = (k) => (this[k] ? this[k].offsetWidth : 0);
+    const extra = sec === 'hero' ? [s.bw, wd('aUEl')].concat(this.AG.map((a, i) => wd('aC' + i))).join() : sec === 'rep' ? s.bw : sec === 'duel' ? s.bw + '|' + s.fight : '', key = sec + S + extra; if (this.cache[sec] && this.cache[sec].key === key) return this.cache[sec].g;
+    if (sec === 'hero') {
+      const w = wd('aUEl') || 400, h = this.aUEl ? this.aUEl.offsetHeight : 70; g.push({ id: 'h1', an: 'aUEl', vw: w, s: L([w * 0.02, h * 1.04, w * 0.45, h * 0.99, w * 0.97, h * 1.02], 'r', Math.max(4, h * 0.075)), kind: 'hero', at: 0.4, dur: 0.6 });
+      const narrow = s.bw < 1080; this.AG.forEach((a, i) => { const q = wd('aC' + i) || 90, c = { ok: 'g', ask: 'o', no: 'r' }[a.v]; let m = []; if (a.v === 'no') m = L([-4, 14, q + 5, 10], c, 3.4, a.n); if (narrow) m = m.concat(a.note && a.v !== 'ok' ? T(a.note, q + 10, 20, 24, c, { who: a.n }) : this.tick(q + 12, 10, 20, c, a.n)); else m = m.concat(a.note ? T(a.note, 0, -16, 34, c, { who: a.n }) : [], a.v === 'ok' ? this.tick(a.note ? this.wide(a.note, 34) + 10 : 2, -28, 24, c, a.n) : []); g.push({ id: 'hc' + i, an: 'aC' + i, vw: q, s: m, kind: 'hero', at: a.e - 0.1, dur: 0.75 }); });
+    } else if (sec === 'board') {
+      const C = this.claims(), mr = this.span(C.map((c) => c.mark), 0.06, 0.86), who = 'Orchestrator';
+      C.forEach((c, i) => g.push({ id: 'm' + i, an: 'fit', s: c.mark, kind: 'mark', i: i, r: mr[i] }));
+      g.push({ id: 'v', an: 'fit', s: S ? T('Conditional.', 26, 722, 44, 'b', { who: who }).concat(L([26, 736, 120, 732, 230, 734], 'b', 4.5, who)) : T('Conditional.', 262, 722, 58, 'b', { who: who }).concat(L([262, 740, 400, 734, 520, 737], 'b', 5, who), T('Fix the two reds, then raise.', 566, 718, 39, 'b', { who: who })), kind: 'board', r: [0.89, 0.98] });
+    } else if (sec === 'rep') {
+      const N = [[['the answer,', 'up front'], 'b', 0], [['what investors', 'catch first'], 'r', 1], [['what holds up,', 'what doesn’t'], 'k', 0], [['your to-do list,', 'in order'], 'g', 1]];
+      N.forEach((n, i) => { const w = wd('aP' + i) || 200, k = Math.min(1, w / 215); let m; if (S) m = T(n[0].join(' '), 2, 34, 34, n[1], { max: w }); else m = n[2] ? this.arrow([22, 60, 4, 58, -46, 66], n[1], 3.4).concat(T(n[0][0], 32, 56, 33 * k, n[1], { max: w - 32 }), T(n[0][1], 32, 92, 33 * k, n[1])) : T(n[0][0], 0, 56, 33 * k, n[1], { max: w - 24 }).concat(T(n[0][1], 0, 92, 33 * k, n[1]), this.arrow([this.wide(n[0][1], 33 * k) + 12, 84, w * 0.8, 86, w + 38, 74], n[1], 3.4)); g.push({ id: 'p' + i, an: 'aP' + i, vw: w, s: m, kind: 'seen', at: 0.2, dur: 1.1 }); });
+    } else if (sec === 'duel') {
+      const w = wd('aVEl') || 1200, t = ['Both true. Prove the 12%.', 'It’s the forms, not the AI.', '$1.1B is enough. Say $1.1B.'][s.fight], O = 'Orchestrator';
+      const m = S ? T(t, w / 2, 62, 40, 'b', { a: 'c', max: w - 10, who: O }) : L([w * 0.2, 12, w * 0.23, 62, w * 0.305, 86], 'b', 4, O).concat(L([w * 0.8, 12, w * 0.77, 62, w * 0.695, 86], 'b', 4, O), T(t, w / 2, 108, 54, 'b', { a: 'c', max: w * 0.37, who: O }));
+      g.push({ id: 'd' + s.fight, an: 'aVEl', vw: w, s: m, kind: 'seen', at: 0.5, dur: 1.9 });
+    }
+    g.forEach((q) => { q.total = this.sum(q.s); }); this.cache[sec] = { key: key, g: g }; this.dirty[sec] = true; return g;
+  }
+
+  hash(x, y) { const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return n - Math.floor(n); }
+  size(el, w, h) { const d = Math.min(2, window.devicePixelRatio || 1); if (el.width !== Math.round(w * d) || el.height !== Math.round(h * d)) { el.width = Math.round(w * d); el.height = Math.round(h * d); } const g = el.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); return g; }
+  ease(u) { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); }
+  cols(bw) { const G = 24; if (bw < 1080) return { small: true, h: 600, pts: this.AG.map((a, i) => ({ x: 20, y: 8 + i * 82, w: 170 })) }; const n = Math.min(9, Math.floor(bw * 0.912 / 7 / G)), x = Math.round((bw - (n * 7 - 1) * G) / 2 / G) * G; return { small: false, h: 336, n: n, pts: this.AG.map((a, i) => ({ x: x + i * n * G, y: 52, w: (n - 1) * G + 14 })) }; }
+  drawSq() {
+    const bw = this.state.bw, L = this.cols(bw), G = 24, t = this.ht, g = this.size(this.cvSqEl, bw, L.h);
+    const cell = (x, y, k, a, r, i) => { const done = t > a.e + i * 0.012; let al = (0.45 + 0.55 * r) * Math.min(1, k); if (!done) al *= 0.6 + 0.4 * Math.sin(this.clock * 6 + r * 20); g.globalAlpha = al; g.fillStyle = done ? SQ[a.v] : SQ.work; const z = 23 * (0.5 + 0.5 * k); g.fillRect(x + 1 + (23 - z) / 2, y + 1 + (23 - z) / 2, z, z); };
+    this.AG.forEach((a, i) => { const p = L.pts[i], span = a.e - a.s; if (L.small) { const x0 = Math.ceil(204 / G) * G, most = Math.floor((bw - 12 - x0) / G), n = Math.max(1, Math.round(most * a.score / 90)), y0 = Math.round(p.y / G) * G; for (let x = 0; x < n; x++) for (let y = 0; y < 2; y++) { const r = this.hash(x + i * 9, y), k = this.ease((t - a.s - (x / most + r * 0.2) * span * 0.8) / 0.3); if (k > 0) cell(x0 + x * G, y0 + y * G, k, a, r, x * 4); } } else { const rows = Math.round(a.score / 10); for (let x = 0; x < L.n - 1; x++) for (let y = 0; y < rows; y++) { const r = this.hash(x + i * 9, y + 3), k = this.ease((t - a.s - (y / 9 + r * 0.22) * span * 0.8) / 0.3); if (k > 0) cell(p.x + x * G, L.h - (y + 1) * G, k, a, r, y * 5); } } });
+  }
+  drawWord() {
+    const el = this.wordEl, w = el.offsetWidth, H = 336, G = w < 700 ? 6 : 12, word = this.state.typed.trim() || 'UnderLay', key = word + w + (this.wordT > 1.5 ? 'b' : 'a');
+    if (this.wkey !== key) { if (this.wlast !== word) { this.wlast = word; this.wordT = Math.min(this.wordT, 1.6) > 1.5 ? 1.6 : 0; this.wstart = this.wordT; } this.wkey = key; const cols = Math.ceil(w / G), rows = Math.floor(H / G), c = el.ownerDocument.createElement('canvas'); c.width = cols * 4; c.height = rows * 4; const k = c.getContext('2d'); let f = rows * 4 * 0.86; k.font = "600 " + f + "px 'Funnel Display', sans-serif"; const mw = k.measureText(word).width, room = cols * 4 * 0.912; if (mw > room) f *= room / mw; k.font = "600 " + f + "px 'Funnel Display', sans-serif"; k.textBaseline = 'middle'; k.fillText(word, cols * 4 * 0.044, rows * 2); const d = k.getImageData(0, 0, c.width, c.height).data; this.cells = []; for (let x = 0; x < cols; x++) for (let y = 0; y < rows; y++) { let n = 0; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) if (d[((y * 4 + j) * c.width + x * 4 + i) * 4 + 3] > 120) n++; if (n > 7) this.cells.push([x, y]); } }
+    const g = this.size(el, w, H), tone = [SQ.ok, SQ.ok, SQ.ask, SQ.no, SQ.work], m = this.wm, age = this.wordT - (this.wstart || 0);
+    this.cells.forEach((q) => { const r = this.hash(q[0], q[1]); let k = this.ease((age - q[0] * 0.009 * G / 12 - r * 0.35) / 0.3), x = q[0] * G, y = q[1] * G, hot = 0; if (m) { const dx = x - m[0], dy = y - m[1], d = Math.hypot(dx, dy) || 1; if (d < 110) { hot = 1 - d / 110; x += dx / d * hot * 26; y += dy / d * hot * 26; } }
+      const flick = r > 0.72 || hot > 0; g.globalAlpha = k * (flick ? 1 : 0.94); g.fillStyle = flick ? tone[Math.floor(r * 97 + (hot > 0 ? 1 : Math.floor(this.wordT * 0.8 + r * 9))) % 5] : '#10131A'; g.fillRect(x + 0.5, y + 0.5, G - 1, G - 1); });
+  }
+
+  frame(dt) {
+    this.clock += dt; const root = this.root; if (!root) return; const s = this.state, win = root.ownerDocument.defaultView, ih = win.innerHeight, w = root.offsetWidth, tall = ih > 1500 || this.still(), vh = tall ? Math.min(820, Math.max(720, w * 0.57)) : ih, small = w < 820;
+    if (Math.abs(vh - s.vh) > 1 || tall !== s.tall || small !== s.small || w !== s.bw) this.setState({ vh: vh, tall: tall, small: small, bw: w });
+    const calm = this.still(); const seen = (e) => { if (!e) return false; const q = e.getBoundingClientRect(); return q.bottom > 0 && q.top < ih - Math.min(80, q.height * 0.3); };
+    if (seen(this.squaresEl) || this.ht < 1.2) { this.ht = calm ? 99 : this.ht + dt; if (this.cvSqEl) this.drawSq(); const hq = this.ht > 13.4 ? 9 : this.ht < 1.4 ? 0 : 1 + this.AG.reduce((n, a, i) => (this.ht >= a.s ? i : n), 0); if (hq !== s.hq) this.setState({ hq: hq }); }
+    if (seen(this.wordEl)) { this.wordT += calm ? 9 : dt; this.drawWord(); }
+    const sr = this.secBoardEl && this.secBoardEl.getBoundingClientRect();
+    if (sr) { const run = sr.height - this.stageEl.offsetHeight; let P = run > 60 ? Math.max(0, Math.min(1, -sr.top / (run * 0.94))) : (sr.top < ih * 0.8 ? 1 : 0); if (run <= 60 && !calm) { this.tallP = Math.min(1, (this.tallP || 0) + (P ? dt / 16 : 0)); P = this.tallP; } if (this.auto) { this.auto = Math.min(1, this.auto + dt / 13); P = Math.max(P, this.auto); } if (calm) P = 1; const cur = this.P || 0; this.P = cur + Math.max(-dt * 0.8, Math.min(dt * 0.16, P - cur)); const rep = this.P > 0.97; if (rep !== s.repOn) this.setState({ repOn: rep }); }
+    for (const k in this.trig) if (this.trig[k] < 1) { this.trig[k] = Math.min(1, this.trig[k] + dt / 1.9); }
+    if (this.wiping != null) { this.wiping += dt / 0.9; Object.keys(this.ops).forEach((k) => { this.dirty[k] = true; }); if (this.wiping >= 1) { this.wiping = null; Object.keys(this.ops).forEach((k) => { this.ops[k] = []; }); } }
+    let zone = s.zone; const cy = ih / 2;
+    this.SECS.forEach((sec) => {
+      const N = sec[0].toUpperCase() + sec.slice(1), el = sec === 'board' ? this.stageEl : this['sec' + N + 'El'], cv = this['cv' + N + 'El']; if (!el || !cv) return; const box = el.getBoundingClientRect(); if (box.bottom < -40 || box.top > ih + 40) return; if (!tall && box.top < cy && box.bottom > cy) zone = sec;
+      const gs = this.build(sec), W = el.offsetWidth, H = el.offsetHeight; let pen = null, moving = false;
+      if (sec === 'grow' && this.resp) { if (!this.respSeen) { const b = this.aChartEl.getBoundingClientRect(); if ((this.U.g2 || 0) > 0.95 && b.top < ih * (tall ? 1 : 0.7)) this.respSeen = true; } if (this.respSeen) this.respT += dt; }
+      gs.forEach((q) => { let u = this.U[q.id] || 0, to = 0;
+        if (q.kind === 'hero') to = (this.ht - q.at) / q.dur; else if (q.kind === 'board') to = (this.P - q.r[0]) / (q.r[1] - q.r[0]); else if (q.kind === 'mark') to = Math.max((this.P - q.r[0]) / (q.r[1] - q.r[0]), this.trig[q.i] || 0); else if (q.kind === 'since') to = this.respSeen ? (this.respT - q.at) / q.dur : 0; else if (q.kind === 'on') to = u + dt / q.dur; else if (q.kind === 'seen') { const a = this[q.an].getBoundingClientRect(); if (u > 0 || a.top < ih * 0.86) { this.wait = this.wait || {}; const t = this.wait[q.id] = (this.wait[q.id] || 0) + dt; to = (t - (q.at || 0)) / q.dur; } }
+        else if (q.kind === 'len') { this.nameL = Math.min(q.total, Math.max(0, Math.min(this.nameL || 0, q.total)) + dt * q.total * 1.1); to = this.nameL / q.total; }
+        else { const a = this[q.an].getBoundingClientRect(), t = tall ? (a.top < ih ? 1 : 0) : (ih * 0.9 - a.top) / (ih * 0.42); const atEnd = !tall && root.getBoundingClientRect().bottom < ih + 60; const goal = Math.max(0, Math.min(1, atEnd ? 1 : t)); to = u + Math.max(-dt * 3, Math.min(dt * 0.75, goal - u)); }
+        if (calm) to = q.kind === 'since' && !this.respSeen ? 0 : 1; to = Math.max(0, Math.min(1, to)); if (Math.abs(to - u) > 1e-5) { if (to > u) { pen = q; } this.U[q.id] = to; moving = true; } });
+      const sizeKey = W + 'x' + H; if (moving || this.dirty[sec] || cv._k !== sizeKey || cv._pen || cv._key !== this.cache[sec].key) { cv._key = this.cache[sec].key; cv._pen = !!pen; cv._k = sizeKey; this.dirty[sec] = false; this.paint(sec, el, cv, gs, W, H, pen); }
+    });
+    if (zone !== s.zone) this.setState({ zone: zone });
+  }
+  fit(W, H) { const S = this.state.small, vw = S ? 390 : 1300, vh = S ? 762 : 756, room = H - (S ? 72 : 78), k = Math.min(W / vw, (room - 14) / vh); return { k: k, x: (W - vw * k) / 2, y: 14 + (room - 14 - vh * k) / 2 }; }
+  place(q, el, W, H) { if (q.an === 'fit') return this.fit(W, H); const a = this[q.an], b = a.getBoundingClientRect(), e = el.getBoundingClientRect(), z = e.width / el.offsetWidth || 1; return { k: a.offsetWidth / q.vw, x: (b.left - e.left) / z, y: (b.top - e.top) / z }; }
+  line(g, p, n, fx, fy) { g.beginPath(); g.moveTo(p[0][0], p[0][1]); if (n < 1 && fx == null) { g.lineTo(p[0][0] + 0.1, p[0][1]); } for (let i = 1; i <= n; i++) g.lineTo(p[i][0], p[i][1]); if (fx != null) g.lineTo(fx, fy); g.stroke(); }
+  paint(sec, el, cv, gs, W, H, pen) {
+    const d = Math.min(2, window.devicePixelRatio || 1); if (cv.width !== Math.round(W * d) || cv.height !== Math.round(H * d)) { cv.width = Math.round(W * d); cv.height = Math.round(H * d); } const g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W, H); g.lineCap = 'round'; g.lineJoin = 'round'; let tip = null;
+    gs.forEach((q) => { const u = this.U[q.id] || 0; if (u <= 0) return; const t = this.place(q, el, W, H); let left = q.total * u; g.save(); g.translate(t.x, t.y); g.scale(t.k, t.k); g.globalCompositeOperation = 'multiply'; g.globalAlpha = 0.9;
+      for (const s of q.s) { if (left <= 0) break; g.strokeStyle = s.c; g.lineWidth = s.w; if (left >= s.len) { this.line(g, s.p, s.p.length - 1); left -= s.len; if (left <= 0 && q === pen) tip = [t.x + s.p[s.p.length - 1][0] * t.k, t.y + s.p[s.p.length - 1][1] * t.k, s]; } else { let i = 1; while (i < s.p.length && s.cum[i] < left) i++; const a = s.p[i - 1], b = s.p[Math.min(i, s.p.length - 1)], f = (left - s.cum[i - 1]) / ((s.cum[i] - s.cum[i - 1]) || 1), x = a[0] + (b[0] - a[0]) * f, y = a[1] + (b[1] - a[1]) * f; this.line(g, s.p, i - 1, x, y); if (q === pen) tip = [t.x + x * t.k, t.y + y * t.k, s]; left = 0; } } g.restore(); });
+    g.save(); if (this.wiping != null) { g.beginPath(); g.rect(this.wiping * W, 0, W, H); g.clip(); }
+    this.ops[sec].forEach((o) => { g.globalCompositeOperation = o.rub ? 'destination-out' : 'multiply'; g.globalAlpha = o.rub ? 0.955 : 0.9; g.strokeStyle = o.rub ? '#000' : o.c; g.lineWidth = o.w; const p = o.p; g.beginPath(); g.moveTo(p[0][0], p[0][1]); if (p.length < 2) g.lineTo(p[0][0] + 0.1, p[0][1]); for (let i = 1; i < p.length - 1; i++) g.quadraticCurveTo(p[i][0], p[i][1], (p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2); if (p.length > 1) g.lineTo(p[p.length - 1][0], p[p.length - 1][1]); g.stroke(); }); g.restore();
+    g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+    if (this.wiping != null && this.ops[sec].length) { const x = this.wiping * W, y = H * (0.5 + 0.34 * Math.sin(this.wiping * 22)); g.fillStyle = '#2F4BFF'; g.fillRect(x - 26, y - 60, 26, 120); g.fillStyle = '#C9CFDA'; g.fillRect(x, y - 60, 22, 120); }
+    if (tip && !this.still()) this.marker(g, tip[0], tip[1], tip[2].c, tip[2].who, W);
+  }
+  marker(g, x, y, c, who, W) {
+    const len = who ? 188 : 150; g.save(); g.translate(x, y); g.rotate(x > W - 190 ? Math.PI * 0.72 : Math.PI * 0.26); const flip = x > W - 190;
+    g.shadowColor = 'rgba(22,24,29,.22)'; g.shadowBlur = 14; g.shadowOffsetY = 10; g.fillStyle = c; g.beginPath(); g.moveTo(0, -2.5); g.lineTo(14, -7); g.lineTo(14, 7); g.lineTo(0, 2.5); g.closePath(); g.fill(); g.fillRect(14, -11, 20, 22); g.fillStyle = '#FFFFFF'; g.fillRect(34, -14, len, 28); g.shadowColor = 'transparent'; g.strokeStyle = '#16181D'; g.lineWidth = 1.5; g.strokeRect(34, -14, len, 28); g.fillStyle = c; g.fillRect(34 + len - 14, -14, 14, 28); g.strokeRect(34 + len - 14, -14, 14, 28);
+    if (who) { g.fillStyle = '#16181D'; g.font = "600 15px 'Funnel Sans', sans-serif"; g.textBaseline = 'middle'; g.translate(34 + (len - 14) / 2, 0); if (flip) g.rotate(Math.PI); g.textAlign = 'center'; g.fillText(who, 0, 1); } g.restore();
+  }
+
+  pos(e, el) { const r = el.getBoundingClientRect(), k = r.width / el.offsetWidth || 1; return [(e.clientX - r.left) / k, (e.clientY - r.top) / k]; }
+  down(sec) { this.dn = this.dn || {}; if (!this.dn[sec]) this.dn[sec] = (e) => { if (e.button > 0 || (e.target.closest && e.target.closest('button,input,a,label'))) return; if (e.pointerType === 'touch' && !this.touchPen) return; if (this.wiping != null) return; const el = e.currentTarget, s = this.state, rub = s.tool === 'x'; try { el.setPointerCapture(e.pointerId); } catch (x) {} const o = { c: INK[s.tool] || '#000', w: rub ? 46 : 5.5, rub: rub, p: [this.pos(e, el)] }; this.ops[sec].push(o); this.live = { o: o, el: el, sec: sec }; this.dirty[sec] = true; }; return this.dn[sec]; }
+  mv = (e) => { const l = this.live; if (!l) return; const p = this.pos(e, l.el), q = l.o.p[l.o.p.length - 1]; if (Math.hypot(p[0] - q[0], p[1] - q[1]) > 2.5) { l.o.p.push(p); this.dirty[l.sec] = true; } };
+  upp = () => { const l = this.live; if (!l) return; this.live = null; const o = l.o; if (o.rub) return; const xs = o.p.map((p) => p[0]), ys = o.p.map((p) => p[1]), b = [Math.min.apply(null, xs), Math.min.apply(null, ys), Math.max.apply(null, xs), Math.max.apply(null, ys)];
+    if (l.sec === 'board') { const t = this.place({ an: 'fit' }, l.el, l.el.offsetWidth, l.el.offsetHeight), v = [(b[0] - t.x) / t.k, (b[1] - t.y) / t.k, (b[2] - t.x) / t.k, (b[3] - t.y) / t.k], tap = Math.max(b[2] - b[0], b[3] - b[1]) < 14, mx = (v[0] + v[2]) / 2, my = (v[1] + v[3]) / 2; let hit = null, best = 1e9; this.claims().forEach((c) => { const q = c.box, cx = q[0] + q[2] / 2, cy = q[1] + q[3] / 2, ix = Math.min(v[2], q[0] + q[2]) - Math.max(v[0], q[0]), iy = Math.min(v[3], q[1] + q[3]) - Math.max(v[1], q[1]); if (ix < -6 || iy < -6) return; const d = Math.hypot(cx - mx, cy - my); if (d < best) { best = d; hit = c; } }); if (tap) this.ops.board.pop(); if (hit) this.check(hit); this.dirty.board = true; }
+  };
+  check(c) { if (!this.trig[c.id]) this.trig[c.id] = 0.001; this.setState({ said: c.who + ': ' + c.say }); }
+  take(list) { const f = list && list[0]; if (f) this.setState({ over: false, deck: f.name }); }
+  renderVals() {
+    const s = this.state, S = s.small, k = this.keep, tools = [['k', 'Black marker'], ['b', 'Blue marker'], ['r', 'Red marker'], ['g', 'Green marker']];
+    const go = (n) => () => { if (this[n]) this[n].scrollIntoView({ behavior: this.still() ? 'auto' : 'smooth', block: 'start' }); };
+    const pick = (t) => () => { const same = this.touchPen && s.tool === t; this.touchPen = !same; this.setState({ tool: t, armed: !same }); };
+    const svg = s.tool === 'x' ? "<svg xmlns='http://www.w3.org/2000/svg' width='48' height='34'><path d='M1 1h46v16H1z' fill='%232F4BFF' stroke='%2316181D'/><path d='M1 17h46v16H1z' fill='%23C9CFDA' stroke='%2316181D'/></svg>" : "<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><path d='M2 2l9 4-5 5z' fill='" + INK[s.tool].replace('#', '%23') + "'/><path d='M12 5l5 5-7 7-5-5z' fill='" + INK[s.tool].replace('#', '%23') + "'/><path d='M17 10l20 20-7 7-20-20z' fill='white' stroke='%2316181D' stroke-width='1.5'/></svg>";
+    const F = this.fit(s.bw, s.vh), sn = this.cols(s.bw); const px = (d, m) => S ? 'calc((100cqw - 8.8cqw) * ' + (m / 360) + ')' : 'calc(min(1180px, 91.2cqw) * ' + (d / 1180) + ')';
+    const save = () => { try { localStorage.setItem('underlay-name', s.typed.trim() || s.deck.replace(/\.[^.]+$/, '').slice(0, 18)); } catch (x) {} };
+    const FIGHT = [['Is the money running out?', 'Financial Forensics', 'Cash lasts eight months. That’s a problem.', 'Traction', 'Demand is climbing. That spending is working.', 'Both are true. At 12% growth the cash just about lasts, so the verdict is Conditional until monthly revenue proves the pace.'], ['Is there a moat?', 'Tech Diligence', 'The AI is rented. Anyone can rent it too.', 'Business Model', 'Clinics rarely leave once their forms are in.', 'The protection is the form library, not the AI. Score the moat as moderate and change the slide.'], ['Is the market big enough?', 'Market Intelligence', 'It’s $1.1B, not $4B.', 'Founder DNA', 'She knows exactly which clinics buy.', '$1.1B is still enough for a seed round. Claiming $4B costs more trust than it adds.']];
+    const f = FIGHT[s.fight], sq = { 'Financial Forensics': SQ.no, 'Market Intelligence': SQ.no, 'Tech Diligence': SQ.ask };
+    const TRY = [['We’re growing really fast, it’s around 40%.', 'Around? Your own statements say 12%. Try again.'], ['40% was our best month. The average is 12%.', 'Good. Put 12% on the slide and keep 40% for the story.'], ['I’d have to check with our finance person.', 'It’s your headline number. I need you to know it.']];
+    const out = {
+      rootRef: k('root'), stage: k('stageEl'), cur: 'url("data:image/svg+xml,' + svg + '") ' + (s.tool === 'x' ? '24 17' : '2 2') + ', crosshair', touch: this.touchPen && s.armed ? 'none' : 'auto',
+      mv: this.mv, upp: this.upp, aU: k('aUEl'), squares: k('squaresEl'), cvSq: k('cvSqEl'), cvWord: k('wordEl'),
+      upText: s.deck || 'Upload pitch deck',
+      heroNote: s.over ? 'Let go to add this deck' : s.deck ? 'Deck added. In this preview it stays on your computer.' : false ? 'Let go to have this deck marked up' : s.hq === 0 ? 'Sample run on a made-up startup' : s.hq === 9 ? 'Verdict: Conditional. Scroll to see the whole pitch marked up.' : this.AG[s.hq - 1].n + ' ' + this.AG[s.hq - 1].act, glow: s.over ? '0 0 0 6px rgba(47,75,255,.35)' : 'none',
+      cols: this.AG.map((a, i) => ({ x: sn.pts[i].x, y: sn.pts[i].y, w: sn.pts[i].w, name: a.claim, who: a.n, ref: k('aC' + i) })),
+      fx: F.x, fy: F.y, fk: F.k, fw: S ? 390 : 1300, fh: S ? 762 : 756, big: !S, noteD: S ? 'none' : 'block', sh: S ? { x: 14, y: 6, w: 362, h: 668 } : { x: 240, y: 16, w: 820, h: 640 },
+      prints: S ? [{ x: 32, y: 26, l: '', v: s.name, s: 34 }].concat(['$4B market', '40% a month', '12 clinic groups', 'Ran two clinics', '$99 a month', 'Our own AI', 'No legal risk'].map((v, i) => ({ x: 32, y: 112 + i * 78, l: '', v: v, s: 25 }))) : [{ x: 280, y: 40, l: '', v: s.name, s: 40 }, { x: 280, y: 92, l: 'Paperwork software for small clinics. Seed round, $1.5M.', v: '', s: 1 }, { x: 280, y: 160, l: 'Market', v: '$4B', s: 92 }, { x: 280, y: 322, l: 'Every clinic and hospital', v: '', s: 1 }, { x: 650, y: 156, l: 'Growth', v: '40% a month', s: 32 }, { x: 280, y: 424, l: 'Customers', v: '12 clinic groups', s: 27 }, { x: 552, y: 424, l: 'Team', v: 'Ran two clinics', s: 27 }, { x: 822, y: 424, l: 'Price', v: '$99 a month', s: 27 }, { x: 280, y: 548, l: 'Technology', v: 'Our own AI', s: 27 }, { x: 690, y: 548, l: 'Legal', v: 'No known risk', s: 27 }],
+      stir: (e) => { const r = e.currentTarget.getBoundingClientRect(), z = r.width / (e.currentTarget.offsetWidth || r.width); this.wm = [(e.clientX - r.left) / z, (e.clientY - r.top) / z]; }, calm: () => { this.wm = null; }, wordSay: (s.typed.trim() || 'UnderLay') + ', drawn in coloured grid squares',
+      trayO: s.zone === 'board' ? 1 : 0, trayY: s.zone === 'board' ? 0 : 24, trayV: s.zone === 'board' ? 'visible' : 'hidden',
+      typed: s.typed, type: (e) => this.setState({ typed: e.target.value }), enter: (e) => { if (e.key === 'Enter') { const a = e.target.parentElement.querySelector('a'); if (a) a.click(); } }, run: save, pick: (e) => { this.take(e.target.files); e.target.value = ''; },
+      over: (e) => { e.preventDefault(); if (!s.over) this.setState({ over: true }); }, away: () => { if (s.over) this.setState({ over: false }); }, dropped: (e) => { e.preventDefault(); this.take(e.dataTransfer && e.dataTransfer.files); },
+      stageH: s.vh, boardH: s.tall ? s.vh : s.vh + 2600, boardNote: 'Sample findings on a made-up startup', boardSay: 'A pitch for ' + s.name + ' on one page, marked up in pen by seven agents. Verdict: Conditional.', said: s.said, repO: s.repOn ? 1 : 0, repP: s.repOn ? 'auto' : 'none',
+      checks: this.claims().map((c) => ({ name: c.name, go: () => this.check(c) })),
+      toBoard: go('secBoardEl'), toRep: go('secRepEl'), toAsk: go('secAskEl'), aV: k('aVEl'), duelH: S ? 96 : 150,
+      aP0: k('aP0'), aP1: k('aP1'), aP2: k('aP2'), aP3: k('aP3'), seatRef: k('seat'), secAsk: k('secAskEl'),
+      fights: FIGHT.map((x, i) => ({ name: x[0], on: i === s.fight, line: i === s.fight ? '#2F4BFF' : 'transparent', pick: () => { this.U['d' + i] = 0; if (this.wait) this.wait['d' + i] = 0; this.setState({ fight: i }); } })),
+      fa: f[1], fat: f[2], fac: sq[f[1]] || SQ.ok, fb: f[3], fbt: f[4], fbc: sq[f[3]] || SQ.ok, fo: f[5],
+      tries: TRY.map((t, i) => ({ text: t[0], on: s.tryN === i, bg: s.tryN === i ? '#E8EDFF' : '#FFFFFF', go: () => this.setState({ tryN: i }) })), backTalk: s.tryN < 0 ? 'Pick an answer and see what comes back.' : TRY[s.tryN][1],
+      pens: tools.map((t) => ({ say: t[1], c: INK[t[0]], on: s.armed && s.tool === t[0], y: s.armed && s.tool === t[0] ? -14 : 14, pick: pick(t[0]) })), rub: pick('x'), rubOn: s.armed && s.tool === 'x', rubY: s.armed && s.tool === 'x' ? -12 : -4,
+      wipe: () => { this.wiping = 0; this.trig = {}; }, hint: 'Circle a claim you doubt'
+    };
+    ['Hero', 'Board', 'Rep', 'Duel', 'Turn'].forEach((n) => { out['sec' + n] = k('sec' + n + 'El'); out['cv' + n] = k('cv' + n + 'El'); out['d' + n] = this.down(n.toLowerCase()); });
+    return out;
+  }
+}
+</script>
+</body>
+</html>

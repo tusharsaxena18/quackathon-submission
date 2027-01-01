@@ -1,0 +1,53 @@
+{
+  "notes": [
+    "Format reference only. data/forensics_benchmarks.json holds the sourced table.",
+    "Every field carries its own source; a field or entry whose source starts with REPLACE is never used. A field may be null when no source covers it.",
+    "Percentages are written as percentages (60 = 60%). One entry per stage x category; there is no fallback to another stage or category."
+  ],
+  "entries": [
+    {
+      "stage": "seed",
+      "category": "saas",
+      "gross_margin_pct": {
+        "low": 1,
+        "high": 1,
+        "source": "REPLACE with the publisher, the exact figures quoted, and the URL"
+      },
+      "burn_multiple_max": {
+        "value": 1,
+        "source": "REPLACE with the publisher, the exact figures quoted, and the URL"
+      },
+      "growth_yoy_pct": {
+        "low": 1,
+        "base": 1,
+        "high": 1,
+        "source": "REPLACE with the publisher, the exact figures quoted, and the URL"
+      },
+      "rule_of_40": {
+        "value": 1,
+        "source": "REPLACE with the publisher, the exact figures quoted, and the URL"
+      },
+      "discount_rate_pct": {
+        "low": 1,
+        "base": 1,
+        "high": 1,
+        "source": "REPLACE with the publisher, the exact figures quoted, and the URL"
+      },
+      "target_operating_margin_pct": {
+        "low": 1,
+        "base": 1,
+        "high": 1,
+        "source": "REPLACE with the publisher, the exact figures quoted, and the URL"
+      },
+      "terminal_revenue_multiple": {
+        "low": 1,
+        "base": 1,
+        "high": 1,
+        "source": "REPLACE with the publisher, the exact figures quoted, and the URL"
+      },
+      "arr_multiple": null,
+      "source": "REPLACE with the publisher, the exact figures quoted, and the URL",
+      "as_of": "2026-01-01"
+    }
+  ]
+}

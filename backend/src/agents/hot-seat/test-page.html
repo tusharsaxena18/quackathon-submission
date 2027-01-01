@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hot Seat test page</title>
+<style>
+  :root { color-scheme: light dark; --line: #8886; --soft: #8881; --accent: #2563eb; }
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+  section { margin: 1.5rem 0; }
+  label { display: block; font-weight: 600; margin: 1rem 0 .25rem; }
+  input, select, textarea, button { font: inherit; padding: .5rem .7rem; border: 1px solid var(--line); border-radius: 6px; box-sizing: border-box; }
+  input[type=password], textarea { width: 100%; }
+  button { cursor: pointer; }
+  button.main { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button:disabled { opacity: .5; cursor: default; }
+  .row { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .75rem; }
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+  .evidence { background: var(--soft); border-radius: 6px; padding: .6rem .8rem; font-size: .9rem; overflow-wrap: anywhere; }
+  .reaction { font-size: 1.05rem; margin-bottom: .25rem; }
+  .question { font-size: 1.25rem; font-weight: 600; }
+  .muted { opacity: .7; font-size: .9rem; }
+  #error { color: #dc2626; min-height: 1.5rem; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<h1>Hot Seat test page</h1>
+<p id="error" role="alert"></p>
+
+<section id="setup">
+  <label for="key">API key</label>
+  <input id="key" type="password" autocomplete="off">
+  <p class="muted">The API_SECRET_KEY value from your .env file. This tab forgets it when closed.</p>
+  <label for="file">Underlay report</label>
+  <input id="file" type="file" accept=".json,application/json">
+  <p class="muted">A report.json from a finished run. Leave empty to use the sample startup, Kettle Clinic.</p>
+  <label for="difficulty">Interviewer</label>
+  <select id="difficulty">
+    <option value="friendly">Friendly</option>
+    <option value="realistic" selected>Realistic</option>
+    <option value="tough">Tough</option>
+  </select>
+  <label><input id="voice" type="checkbox" checked> Voice interview</label>
+  <p class="muted">The investor speaks first, then your microphone turns on. Your browser asks for permission once.</p>
+  <div class="row"><button id="start" class="main">Start interview</button></div>
+</section>
+
+<section id="interview" hidden>
+  <p class="muted" id="progress"></p>
+  <p class="reaction" id="reaction"></p>
+  <p class="question" id="question"></p>
+  <p class="muted" id="voice-status" role="status"></p>
+  <audio id="audio" controls hidden></audio>
+  <div class="evidence" id="evidence"></div>
+  <label for="answer">Your answer</label>
+  <textarea id="answer" rows="5" maxlength="5000"></textarea>
+  <p class="muted" id="voice-note"></p>
+  <div class="row">
+    <button id="send" class="main">Send answer</button>
+    <button id="record">Speak answer</button>
+    <button id="stop">Stop and see scorecard</button>
+  </div>
+</section>
+
+<section id="result" hidden>
+  <p class="reaction" id="closing"></p>
+  <h2>Scorecard</h2>
+  <p class="question" id="total"></p>
+  <h3>Fix first</h3>
+  <ol id="fixes"></ol>
+  <h3>Your answers</h3>
+  <div id="cards"></div>
+  <button id="again">Start another</button>
+</section>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const LABELS = { direct: "Direct", specific: "Specific", consistent: "Matches evidence" };
+const VERDICTS = { matches: "matches", contradicts: "contradicts", not_verified: "could not be verified" };
+let sessionId = null;
+let question = null;
+let asked = 0;
+let usedVoice = false;
+
+$("key").value = sessionStorage.getItem("hotSeatKey") ?? "";
+
+async function api(path, body) {
+  const res = await fetch("/api" + path, {
+    method: body ? "POST" : "GET",
+    headers: { Authorization: "Bearer " + $("key").value.trim(), ...(body ? { "Content-Type": "application/json" } : {}) },
+    ...(body ? { body: JSON.stringify(body) } : {}),
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(typeof data.error === "string" ? data.error : data.error?.message ?? "Request failed");
+  return data;
+}
+
+// Reports are shown with textContent only, so nothing inside one can run as code.
+function add(parent, tag, text, className) {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  if (className) el.className = className;
+  parent.append(el);
+  return el;
+}
+
+function show(id) {
+  for (const s of ["setup", "interview", "result"]) $(s).hidden = s !== id;
+}
+
+/** Runs one action at a time, with the buttons off, and shows what went wrong. */
+async function act(button, busyText, work) {
+  const label = button.textContent;
+  const buttons = document.querySelectorAll("button");
+  $("error").textContent = "";
+  buttons.forEach((b) => (b.disabled = true));
+  button.textContent = busyText;
+  try {
+    await work();
+  } catch (err) {
+    $("error").textContent = err.message;
+  } finally {
+    button.textContent = label;
+    buttons.forEach((b) => (b.disabled = false));
+    if (!Recognition) $("record").disabled = true;
+  }
+}
+
+function showQuestion(next, opening = next.reaction) {
+  question = next;
+  asked += 1;
+  usedVoice = false;
+  $("progress").textContent = `Question ${asked}` + (next.followUpOf ? " (follow-up)" : "");
+  $("reaction").textContent = opening ?? "";
+  $("question").textContent = next.text;
+  const ref = next.evidenceRef;
+  $("evidence").textContent = `Evidence (${ref.agent.replaceAll("_", " ")}): ${ref.evidence}` + (ref.source ? `\nSource: ${ref.source}` : "");
+  $("evidence").style.whiteSpace = "pre-line";
+  $("answer").value = "";
+  show("interview");
+  $("answer").focus();
+  speakQuestion(next.id, opening !== next.reaction);
+}
+
+/** Plays one clip. Resolves when it ends, or at once when there is none or the founder moved on. */
+async function playClip(request, questionId) {
+  const clip = await request.catch(() => null);
+  if (!clip || question?.id !== questionId || $("answer").value.trim()) return;
+  const audio = $("audio");
+  audio.src = clip.value;
+  audio.hidden = false;
+  $("voice-status").textContent = "";
+  const finished = new Promise((resolve) => audio.addEventListener("ended", resolve, { once: true }));
+  try {
+    await audio.play();
+  } catch {
+    $("voice-status").textContent = "Your browser blocked the sound. Press play to hear the investor.";
+  }
+  await finished;
+}
+
+// The text is already on screen, so the interview carries on without speech when this fails.
+async function speakQuestion(questionId, hasIntroduction) {
+  $("audio").pause();
+  $("audio").hidden = true;
+  $("voice-status").textContent = "Preparing the investor's voice…";
+  // Both clips are requested together, so the question is ready by the time the introduction ends.
+  const introduction = hasIntroduction
+    ? api(`/interviews/${sessionId}/introduction-audio`).then((d) => d.introductionAudio)
+    : Promise.resolve(null);
+  const spoken = api(`/interviews/${sessionId}/audio`).then((d) => d.questionAudio);
+  spoken.catch(() => {}); // Handled in playClip, which may only look at it after the introduction.
+  await playClip(introduction, questionId);
+  await playClip(spoken, questionId);
+  if (question?.id !== questionId) return;
+  $("voice-status").textContent = "";
+  listenIfVoice();
+}
+
+// The microphone must never hear the investor, so it is off while the question plays.
+$("audio").onplay = () => stopListening();
+
+function showScorecard(card, closingRemark) {
+  question = null;
+  stopListening();
+  $("audio").pause();
+  $("closing").textContent = closingRemark ?? "";
+  $("total").textContent = card.maxScore ? `${card.totalScore} out of ${card.maxScore}` : "Not scored";
+  $("fixes").replaceChildren();
+  $("cards").replaceChildren();
+  card.top3Fixes.forEach((f) => add($("fixes"), "li", f.text));
+  if (!card.answers.length) add($("cards"), "p", "You stopped before answering a question.");
+  for (const a of card.answers) {
+    const box = add($("cards"), "div", "", "card");
+    add(box, "strong", a.questionText);
+    add(box, "p", a.answerText);
+    add(box, "p", a.labels
+      ? Object.entries(LABELS).map(([k, name]) => `${name}: ${a.labels[k]}/2`).join(" · ")
+      : "Not scored");
+    if (a.labels && !a.counted) add(box, "p", "Not counted: another answer on this topic scored as well or better.", "muted");
+    if (a.liveCheck) add(box, "p", `GitHub check: ${VERDICTS[a.liveCheck.verdict]}. ${a.liveCheck.evidence}`);
+    if (a.uncheckedClaims.length) add(box, "p", `Said, not verified: ${a.uncheckedClaims.join("; ")}`);
+    add(box, "div", `Evidence: ${a.evidence.evidence}`, "evidence");
+  }
+  show("result");
+}
+
+$("start").onclick = () => act($("start"), "Starting…", async () => {
+  if (!$("key").value.trim()) throw new Error("Enter the API key first.");
+  const file = $("file").files[0];
+  let run;
+  if (file) {
+    try { run = JSON.parse(await file.text()); } catch { throw new Error("That file is not valid JSON."); }
+  } else {
+    run = await api("/sample-run");
+  }
+  const data = await api("/interviews", { run, difficulty: $("difficulty").value, includeAudio: false });
+  sessionStorage.setItem("hotSeatKey", $("key").value.trim());
+  sessionId = data.sessionId;
+  asked = 0;
+  showQuestion(data.question, data.introduction);
+});
+
+$("send").onclick = () => act($("send"), "Checking your answer…", async () => {
+  stopListening();
+  const text = $("answer").value.trim();
+  if (!text) throw new Error("Type or speak an answer first.");
+  const data = await api(`/interviews/${sessionId}/answers`, { text, transcriptSource: usedVoice ? "voice" : "typed", includeAudio: false });
+  data.done ? showScorecard(data.scorecard, data.closingRemark) : showQuestion(data.question);
+});
+
+$("stop").onclick = () => act($("stop"), "Stopping…", async () => {
+  stopListening();
+  showScorecard((await api(`/interviews/${sessionId}/stop`, {})).session.scorecard);
+});
+
+$("again").onclick = () => show("setup");
+
+const Recognition = window.SpeechRecognition ?? window.webkitSpeechRecognition;
+let recognition = null;
+if (!Recognition) {
+  $("record").disabled = true;
+  $("voice-note").textContent = "This browser can't turn speech into text. Type your answer, or use Chrome.";
+} else {
+  $("voice-note").textContent = "Spoken answers appear above, so you can edit them before sending. Your browser may send the audio to its maker to transcribe it.";
+}
+
+function stopListening() {
+  const session = recognition;
+  recognition = null;
+  session?.stop();
+  $("record").textContent = "Speak answer";
+}
+
+function startListening() {
+  if (!Recognition || recognition || !question) return;
+  $("audio").pause();
+  const forQuestion = question.id;
+  const before = $("answer").value.trim();
+  const session = new Recognition();
+  recognition = session;
+  session.lang = "en-IN";
+  session.continuous = true;
+  session.interimResults = true;
+  session.onresult = (event) => {
+    // Late words still count after "Stop speaking", but never over typed text or on the next question.
+    if (question?.id !== forQuestion || session.discarded) return;
+    const heard = Array.from(event.results, (r) => r[0].transcript).join("");
+    $("answer").value = [before, heard.trim()].filter(Boolean).join(" ");
+    usedVoice = true;
+  };
+  session.onerror = (event) => {
+    if (event.error === "aborted" || question?.id !== forQuestion) return;
+    $("error").textContent = event.error === "no-speech"
+      ? "I didn't hear anything. Press \"Speak answer\" to try again, or type."
+      : event.error === "not-allowed"
+        ? "The microphone is blocked. Allow it in your browser, or type your answer."
+        : "Speech did not work. Please type your answer.";
+  };
+  session.onend = () => { if (recognition === session) stopListening(); };
+  $("record").textContent = "Stop speaking";
+  session.start();
+}
+
+// Not when the founder has already started typing.
+const listenIfVoice = () => { if ($("voice").checked && !$("answer").value.trim()) startListening(); };
+
+$("record").onclick = () => (recognition ? stopListening() : startListening());
+// Typing takes over from the microphone, which would otherwise overwrite the edit.
+$("answer").oninput = () => {
+  if (recognition) recognition.discarded = true;
+  stopListening();
+};
+</script>
+</body>
+</html>

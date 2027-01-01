@@ -1,0 +1,143 @@
+{
+  "notes": [
+    "Filled 2026-12-26 from public primary sources only; every field names its own source. Fields no source covers are null and the checks that need them are skipped.",
+    "Stage mapping (a judgment, not from the sources): seed = High Alpha's <$1M ARR band and Damodaran's 'Start up' stage; series_a = $1-5M ARR and 'First stage'; series_b = $5-20M ARR and 'Second stage'.",
+    "pre_seed has no entry: companies before revenue cannot be valued off revenue, and no source gives pre-seed norms.",
+    "arr_multiple is null everywhere: no primary source found publishes valuation / ARR for private rounds by stage (Carta publishes valuations, not ARR). Valuation sanity therefore rests on the DCF base case alone.",
+    "series_b burn_multiple_max is null: Sacks only says expectations 'increase even more' after the Series B, without a number.",
+    "Terminal multiple and target margin are mature US public software (Damodaran), the usual exit comparable in the venture capital method; they carry no spread, so scenarios differ only by growth and discount rate.",
+    "as_of is the oldest data used (High Alpha, Q2 2025). Entries older than 365 days are flagged as stale on every run; replace with the 2026 High Alpha + Visible Startup Benchmarks (email-gated) when available.",
+    "Only saas has entries: the growth and gross-margin data are SaaS surveys. marketplace, deep_tech, fintech and consumer have no stage-level source yet."
+  ],
+  "entries": [
+    {
+      "stage": "seed",
+      "category": "saas",
+      "gross_margin_pct": {
+        "low": 60,
+        "high": 80,
+        "source": "High Alpha, 2025 SaaS Benchmarks Report, p.11 'Financial & Operating Metrics by ARR for All Respondents' (800+ respondents, Q2 2025), Less Than $1M ARR: Software Gross Margin median 74% [60-80%]; subscription gross margin [lower quartile-upper quartile]: https://2994607.fs1.hubspotusercontent-na1.net/hubfs/2994607/2025%20SaaS%20Benchmarks%20Report.pdf"
+      },
+      "burn_multiple_max": {
+        "value": 3,
+        "source": "David Sacks, 'The Burn Multiple' (2020-04-23): 'a seed stage company might have a Burn Multiple of 3 because it just started selling'; '3x burn or more' indicates product-market fit is weaker than it appears: https://sacks.substack.com/p/the-burn-multiple-51a7e43cb200"
+      },
+      "growth_yoy_pct": {
+        "low": 29,
+        "base": 100,
+        "high": 300,
+        "source": "High Alpha, 2025 SaaS Benchmarks Report, p.11 'Financial & Operating Metrics by ARR for All Respondents' (800+ respondents, Q2 2025), Less Than $1M ARR: Year-Over-Year Growth Rate median 100% [29-300%] [lower quartile-upper quartile]: https://2994607.fs1.hubspotusercontent-na1.net/hubfs/2994607/2025%20SaaS%20Benchmarks%20Report.pdf"
+      },
+      "rule_of_40": {
+        "value": 40,
+        "source": "High Alpha, 2025 SaaS Benchmarks Report, p.10 definition: 'Rule of 40: Year-over-year ARR growth percentage plus last twelve months free cash flow margin or EBITDA margin'; the threshold of 40 is the rule itself: https://2994607.fs1.hubspotusercontent-na1.net/hubfs/2994607/2025%20SaaS%20Benchmarks%20Report.pdf"
+      },
+      "discount_rate_pct": {
+        "low": 50,
+        "base": 60.0,
+        "high": 70,
+        "source": "Damodaran, 'Valuing Young, Start-up and Growth Companies', Table 2 'Venture Capital Target Rates of Return': Start up 50-70%; base is the midpoint: https://pages.stern.nyu.edu/~adamodar/pdfiles/papers/younggrowth.pdf"
+      },
+      "target_operating_margin_pct": {
+        "low": 32.98,
+        "base": 32.98,
+        "high": 32.98,
+        "source": "Damodaran, Operating and Net Margins by Industry (US, data as of January 2026), Software (System & Application), 309 firms: pre-tax unadjusted operating margin 32.98%. One published figure, so bear, base and bull use the same value: https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/margin.html"
+      },
+      "terminal_revenue_multiple": {
+        "low": 11.41,
+        "base": 11.41,
+        "high": 11.41,
+        "source": "Damodaran, Price and Value to Sales Ratios by Industry (US, data as of January 2026), Software (System & Application), 309 firms: EV/Sales 11.41. One published figure, so bear, base and bull use the same value: https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/psdata.html"
+      },
+      "arr_multiple": null,
+      "source": "High Alpha 2025 SaaS Benchmarks (Q2 2025); Damodaran VC target rates (Table 2); Damodaran industry margins and EV/Sales (January 2026); Sacks, The Burn Multiple (2020)",
+      "as_of": "2025-06-30"
+    },
+    {
+      "stage": "series_a",
+      "category": "saas",
+      "gross_margin_pct": {
+        "low": 60,
+        "high": 85,
+        "source": "High Alpha, 2025 SaaS Benchmarks Report, p.11 'Financial & Operating Metrics by ARR for All Respondents' (800+ respondents, Q2 2025), $1-5M ARR: Software Gross Margin median 77% [60-85%]; subscription gross margin [lower quartile-upper quartile]: https://2994607.fs1.hubspotusercontent-na1.net/hubfs/2994607/2025%20SaaS%20Benchmarks%20Report.pdf"
+      },
+      "burn_multiple_max": {
+        "value": 2,
+        "source": "David Sacks, 'The Burn Multiple' (2020-04-23): 'After the Series A, it might drop to 2': https://sacks.substack.com/p/the-burn-multiple-51a7e43cb200"
+      },
+      "growth_yoy_pct": {
+        "low": 24,
+        "base": 50,
+        "high": 100,
+        "source": "High Alpha, 2025 SaaS Benchmarks Report, p.11 'Financial & Operating Metrics by ARR for All Respondents' (800+ respondents, Q2 2025), $1-5M ARR: Year-Over-Year Growth Rate median 50% [24-100%] [lower quartile-upper quartile]: https://2994607.fs1.hubspotusercontent-na1.net/hubfs/2994607/2025%20SaaS%20Benchmarks%20Report.pdf"
+      },
+      "rule_of_40": {
+        "value": 40,
+        "source": "High Alpha, 2025 SaaS Benchmarks Report, p.10 definition: 'Rule of 40: Year-over-year ARR growth percentage plus last twelve months free cash flow margin or EBITDA margin'; the threshold of 40 is the rule itself: https://2994607.fs1.hubspotusercontent-na1.net/hubfs/2994607/2025%20SaaS%20Benchmarks%20Report.pdf"
+      },
+      "discount_rate_pct": {
+        "low": 40,
+        "base": 50.0,
+        "high": 60,
+        "source": "Damodaran, 'Valuing Young, Start-up and Growth Companies', Table 2 'Venture Capital Target Rates of Return': First stage 40-60%; base is the midpoint: https://pages.stern.nyu.edu/~adamodar/pdfiles/papers/younggrowth.pdf"
+      },
+      "target_operating_margin_pct": {
+        "low": 32.98,
+        "base": 32.98,
+        "high": 32.98,
+        "source": "Damodaran, Operating and Net Margins by Industry (US, data as of January 2026), Software (System & Application), 309 firms: pre-tax unadjusted operating margin 32.98%. One published figure, so bear, base and bull use the same value: https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/margin.html"
+      },
+      "terminal_revenue_multiple": {
+        "low": 11.41,
+        "base": 11.41,
+        "high": 11.41,
+        "source": "Damodaran, Price and Value to Sales Ratios by Industry (US, data as of January 2026), Software (System & Application), 309 firms: EV/Sales 11.41. One published figure, so bear, base and bull use the same value: https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/psdata.html"
+      },
+      "arr_multiple": null,
+      "source": "High Alpha 2025 SaaS Benchmarks (Q2 2025); Damodaran VC target rates (Table 2); Damodaran industry margins and EV/Sales (January 2026); Sacks, The Burn Multiple (2020)",
+      "as_of": "2025-06-30"
+    },
+    {
+      "stage": "series_b",
+      "category": "saas",
+      "gross_margin_pct": {
+        "low": 70,
+        "high": 86,
+        "source": "High Alpha, 2025 SaaS Benchmarks Report, p.11 'Financial & Operating Metrics by ARR for All Respondents' (800+ respondents, Q2 2025), $5-20M ARR: Software Gross Margin median 80% [70-86%]; subscription gross margin [lower quartile-upper quartile]: https://2994607.fs1.hubspotusercontent-na1.net/hubfs/2994607/2025%20SaaS%20Benchmarks%20Report.pdf"
+      },
+      "burn_multiple_max": null,
+      "growth_yoy_pct": {
+        "low": 15,
+        "base": 31,
+        "high": 72,
+        "source": "High Alpha, 2025 SaaS Benchmarks Report, p.11 'Financial & Operating Metrics by ARR for All Respondents' (800+ respondents, Q2 2025), $5-20M ARR: Year-Over-Year Growth Rate median 31% [15-72%] [lower quartile-upper quartile]: https://2994607.fs1.hubspotusercontent-na1.net/hubfs/2994607/2025%20SaaS%20Benchmarks%20Report.pdf"
+      },
+      "rule_of_40": {
+        "value": 40,
+        "source": "High Alpha, 2025 SaaS Benchmarks Report, p.10 definition: 'Rule of 40: Year-over-year ARR growth percentage plus last twelve months free cash flow margin or EBITDA margin'; the threshold of 40 is the rule itself: https://2994607.fs1.hubspotusercontent-na1.net/hubfs/2994607/2025%20SaaS%20Benchmarks%20Report.pdf"
+      },
+      "discount_rate_pct": {
+        "low": 35,
+        "base": 42.5,
+        "high": 50,
+        "source": "Damodaran, 'Valuing Young, Start-up and Growth Companies', Table 2 'Venture Capital Target Rates of Return': Second stage 35-50%; base is the midpoint: https://pages.stern.nyu.edu/~adamodar/pdfiles/papers/younggrowth.pdf"
+      },
+      "target_operating_margin_pct": {
+        "low": 32.98,
+        "base": 32.98,
+        "high": 32.98,
+        "source": "Damodaran, Operating and Net Margins by Industry (US, data as of January 2026), Software (System & Application), 309 firms: pre-tax unadjusted operating margin 32.98%. One published figure, so bear, base and bull use the same value: https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/margin.html"
+      },
+      "terminal_revenue_multiple": {
+        "low": 11.41,
+        "base": 11.41,
+        "high": 11.41,
+        "source": "Damodaran, Price and Value to Sales Ratios by Industry (US, data as of January 2026), Software (System & Application), 309 firms: EV/Sales 11.41. One published figure, so bear, base and bull use the same value: https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/psdata.html"
+      },
+      "arr_multiple": null,
+      "source": "High Alpha 2025 SaaS Benchmarks (Q2 2025); Damodaran VC target rates (Table 2); Damodaran industry margins and EV/Sales (January 2026); Sacks, The Burn Multiple (2020)",
+      "as_of": "2025-06-30"
+    }
+  ]
+}

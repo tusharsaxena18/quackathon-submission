@@ -1,0 +1,48 @@
+{
+  "question": "Is Unstop a strong investment candidate?",
+  "audit_mode": "quick",
+  "profile": {
+    "startup_name": "Unstop",
+    "default_source": "Unstop About page, https://unstop.com/about/amp",
+    "sources": {
+      "stage": "first institutional round, August 2023, https://entrackr.com/2023/08/unstop-raises-5-mn-in-maiden-round-led-by-mynavi/",
+      "sector": "assumed: SaaS is the closest sector in the benchmark table",
+      "competitors": "chosen for this request, not named by Unstop",
+      "search_keyword": "chosen for this request",
+      "unit_economics": "Unstop Pro, the subscription for students, https://unstop.com/blog/upgrade-your-career-with-unstop-pro/amp",
+      "play_package": "Google Play listing, https://play.google.com/store/apps/details?id=com.dare2compete.app",
+      "founders": "https://inc42.com/startups/how-this-startup-is-blending-naukri-linkedin-playbooks-to-transform-indias-job-market",
+      "deck_text": "compiled from the public pages named in the text; not a pitch deck"
+    },
+    "website_url": "https://unstop.com",
+    "description": "Community engagement and hiring platform for students and freshers, with competitions, hackathons, jobs, internships, courses, practice and mentorships",
+    "stage": "seed",
+    "category": "campus hiring and student engagement platforms in India",
+    "sector": "saas",
+    "icp": "students and freshers in India, and companies hiring early-career talent from campuses",
+    "problem_statement": "finding competitions, hackathons, internships and first jobs, and helping companies engage, assess and hire students",
+    "geography": "India",
+    "country": "in",
+    "search_keyword": "hackathons and competitions for students",
+    "play_package": "com.dare2compete.app",
+    "competitors": ["Internshala", "HackerEarth", "Naukri"],
+    "unit_economics": { "target_price_point": 10999, "pricing_model": "annual subscription, per year", "currency": "INR" },
+    "founders": [
+      { "claimed_name": "Ankit Aggarwal", "claimed_role": "Founder and CEO", "claimed_background": "Computer science graduate. Started Dare2Compete, now Unstop, as a blog. Left his job as operations head of Crownit in 2016 to run it." }
+    ],
+    "deck_text": "Unstop: summary compiled from public pages. This is not a pitch deck.\n\nProduct (https://unstop.com/about/amp): Unstop, formerly Dare2Compete, is a community engagement and hiring platform for students and freshers. It offers courses, practice, competitions, jobs and mentorships. Companies use it to brand, source, assess, hire and engage early talent. It began full-time operations in 2017 and says it has a community of 33 million+ students and freshers and close to 120,000 opportunity listings. Named clients include Amazon, Flipkart, HUL, Reliance, Tata, Uber, Accenture and Infosys.\n\nRevenue model (https://startuptalky.com/unstop-success-story/): B2B clients pay for hiring engagements, employer branding initiatives and assessments. The company also plans to grow revenue from B2C products.\n\nPricing (https://unstop.com/blog/upgrade-your-career-with-unstop-pro/amp): Unstop Pro, a subscription for students, is advertised at INR 10,999 per year. Prices for employers are not published.\n\nFinancials (https://inc42.com/company/unstop/financials/): FY25 revenue INR 33.1 crore, up from INR 21.9 crore in FY24. FY25 total expenses INR 45.8 crore. FY25 net loss INR 12.8 crore.\n\nFunding (https://entrackr.com/2023/08/unstop-raises-5-mn-in-maiden-round-led-by-mynavi/): USD 5 million in its first institutional round in August 2023, led by Mynavi.",
+    "product_facts": {
+      "product_description": "Community engagement and hiring platform for students and freshers, with competitions, hackathons, jobs, internships, courses, practice and mentorships, where companies brand, source, assess, hire and engage early talent",
+      "pricing_model": "Freemium: free for students and colleges; companies can list jobs and internships free and pay for the full feature set and campus programmes",
+      "founding_year": 2017,
+      "key_differentiators": [
+        "competitions, hackathons and quizzes that let companies engage students",
+        "jobs and internships for students and freshers",
+        "courses, practice and mentorships for students in one place"
+      ],
+      "current_stage": "Seed: raised $5 million in its first institutional round, led by Mynavi, in August 2023",
+      "previous_names_or_taglines": ["Dare2Compete"]
+    },
+    "public_surfaces": { "website": "https://unstop.com/about/amp" }
+  }
+}

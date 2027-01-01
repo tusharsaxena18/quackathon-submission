@@ -1,0 +1,31 @@
+services:
+  searxng:
+    image: searxng/searxng:latest
+    container_name: underlay-searxng
+    ports:
+      - "3750:8080"
+    volumes:
+      - ./searxng:/etc/searxng
+    restart: unless-stopped
+    environment:
+      - BASE_URL=http://localhost:3750
+
+  mongodb:
+    image: mongo:8.0
+    container_name: underlay-mongodb
+    # Reachable from this computer only, because it runs without a password.
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+# A named volume keeps the data when the container is removed or updated.
+volumes:
+  mongodb_data:

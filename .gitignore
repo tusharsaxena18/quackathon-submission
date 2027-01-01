@@ -1,0 +1,4 @@
+node_modules
+.cache/
+.orchestrator/
+/pitch_deck.pdf

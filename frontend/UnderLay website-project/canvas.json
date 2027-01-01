@@ -1,0 +1,95 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 6049,
+      "title": "1 Home",
+      "expand": "fill",
+      "page": "site",
+      "is_interactive": true
+    },
+    {
+      "file": "Running.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 956,
+      "title": "2 Evaluation running",
+      "expand": "fill",
+      "page": "site",
+      "is_interactive": true
+    },
+    {
+      "file": "Report.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 7993,
+      "title": "3 Report",
+      "expand": "fill",
+      "page": "site",
+      "is_interactive": true
+    },
+    {
+      "file": "HotSeat.dc.html",
+      "x": 4560,
+      "y": 0,
+      "w": 1440,
+      "h": 3383,
+      "title": "4 HotSeat",
+      "expand": "fill",
+      "page": "site",
+      "is_interactive": true
+    },
+    {
+      "file": "Lift.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 4284,
+      "title": "1 Home, lift the corner",
+      "expand": "fill",
+      "page": "lift",
+      "is_interactive": true
+    },
+    {
+      "file": "LiftMarked.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 4284,
+      "title": "2 After pressing “Mark up this page”",
+      "expand": "fill",
+      "page": "lift",
+      "is_interactive": true
+    },
+    {
+      "file": "Lost.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 762,
+      "title": "3 Page not found",
+      "expand": "fill",
+      "page": "lift",
+      "is_interactive": true
+    }
+  ],
+  "launch": {
+    "view": "canvas",
+    "page": "lift"
+  },
+  "pages": [
+    {
+      "id": "site",
+      "name": "MVP site"
+    },
+    {
+      "id": "lift",
+      "name": "Lift the corner"
+    }
+  ]
+}

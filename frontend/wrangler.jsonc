@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "underlay-frontend",
+  "compatibility_date": "2025-02-01",
+  "main": "./worker/index.ts",
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  // Evaluations and HotSeat also need BACKEND_URL and API_SECRET_KEY, set as secrets in Cloudflare and never here.
+  // Requests per minute. Starting makes about 11, each answer about 4. Needs Wrangler 4.36 or later.
+  "ratelimits": [
+    { "name": "VISITOR_LIMIT", "namespace_id": "4101", "simple": { "limit": 60, "period": 60 } },
+    { "name": "START_LIMIT", "namespace_id": "4102", "simple": { "limit": 3, "period": 60 } },
+    { "name": "ALL_STARTS_LIMIT", "namespace_id": "4103", "simple": { "limit": 5, "period": 60 } },
+    // Uploading, reading a deck and starting its evaluation are one request each.
+    { "name": "EVALUATION_LIMIT", "namespace_id": "4104", "simple": { "limit": 9, "period": 60 } },
+    { "name": "ALL_EVALUATIONS_LIMIT", "namespace_id": "4105", "simple": { "limit": 30, "period": 60 } }
+  ]
+}

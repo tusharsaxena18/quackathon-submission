@@ -1,0 +1,375 @@
+{
+  "schema_version": "1.0",
+  "run_id": "orc_20261230T000000Z_abc123",
+  "startup_name": "Kettle Clinic",
+  "status": "partial",
+  "generated_at": "2026-12-30T00:00:00Z",
+  "outcome": "The customers look real, but the revenue figures disagree. Fix that slide before you raise.",
+  "disagreements": [
+    {
+      "topic": "revenue",
+      "status": "resolved",
+      "sides": [
+        {
+          "agent": "traction",
+          "value": "USD 40,000 (month)",
+          "source": "deck, page 9"
+        },
+        {
+          "agent": "financial_forensics",
+          "value": "USD 12,000 (month)",
+          "source": "model, page 2"
+        }
+      ],
+      "resolution": "Used the financial document: it is the stronger source."
+    }
+  ],
+  "fix_first": [
+    {
+      "text": "Put collected revenue on the slide, not signed contracts.",
+      "agents": [
+        "financial_forensics",
+        "traction"
+      ]
+    }
+  ],
+  "next_step": "Practise the revenue question in HotSeat.",
+  "cards": [
+    {
+      "agent": "business_model",
+      "run_status": "success",
+      "reason": null,
+      "stamp": "holds_up",
+      "headline": "Each customer pays back their cost in about six months.",
+      "confidence": 0.7,
+      "visual": {
+        "kind": "receipt",
+        "currency": "USD",
+        "lines": [
+          {
+            "metric": "cac",
+            "value": 410,
+            "provenance": "extracted",
+            "source": "deck, page 8",
+            "range": null
+          },
+          {
+            "metric": "ltv",
+            "value": 2167,
+            "provenance": "inferred",
+            "source": "worked out from price and churn",
+            "range": null
+          },
+          {
+            "metric": "payback_period_months",
+            "value": 6.3,
+            "provenance": "inferred",
+            "source": "CAC / monthly margin",
+            "range": null
+          },
+          {
+            "metric": "gross_margin_pct",
+            "value": null,
+            "provenance": null,
+            "source": "not found",
+            "range": null
+          }
+        ],
+        "moat": [
+          "switching_costs"
+        ]
+      },
+      "evidence": [
+        {
+          "severity": "info",
+          "text": "CAC is $410",
+          "sources": [
+            "deck, page 8"
+          ]
+        }
+      ],
+      "not_checked": [],
+      "hotseat_questions": [
+        "Does $410 hold once you sell beyond friends?"
+      ],
+      "is_private": false
+    },
+    {
+      "agent": "traction",
+      "run_status": "partial",
+      "reason": null,
+      "stamp": "needs_proof",
+      "headline": "The site is live, but traffic could not be checked.",
+      "confidence": null,
+      "visual": {
+        "kind": "said_vs_seen",
+        "rows": [
+          {
+            "topic": "revenue",
+            "said": "$40k a month",
+            "seen": null,
+            "result": "not_checked",
+            "source": "deck, page 9"
+          },
+          {
+            "topic": "company_age",
+            "said": "Founded 2024",
+            "seen": "First seen March 2024",
+            "result": "matches",
+            "source": "Internet Archive"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "severity": "info",
+          "text": "First archived snapshot: 2024-03-02",
+          "sources": [
+            "Internet Archive"
+          ]
+        }
+      ],
+      "not_checked": [
+        "Web traffic: page rank measures links, not visits"
+      ],
+      "hotseat_questions": [],
+      "is_private": false
+    },
+    {
+      "agent": "market_intelligence",
+      "run_status": "success",
+      "reason": null,
+      "stamp": "needs_proof",
+      "headline": "The supported market is about $1.1B.",
+      "confidence": 0.7,
+      "visual": {
+        "kind": "market_map",
+        "currency": "USD",
+        "claimed_tam": null,
+        "tam": 1100000000,
+        "sam": 318000000,
+        "claimed_som": 14000000,
+        "som_verdict": "no_benchmark",
+        "external_range": null,
+        "axes": [
+          "Price",
+          "Customer size"
+        ],
+        "competitors": [
+          {
+            "name": "Kettle Clinic",
+            "is_subject": true,
+            "position": [
+              0.3,
+              0.2
+            ]
+          },
+          {
+            "name": "Competitor A",
+            "is_subject": false,
+            "position": null
+          }
+        ],
+        "timing": "growing"
+      },
+      "evidence": [
+        {
+          "severity": "warning",
+          "text": "External estimates vary widely",
+          "sources": [
+            "https://example.com/market"
+          ]
+        }
+      ],
+      "not_checked": [],
+      "hotseat_questions": [],
+      "is_private": false
+    },
+    {
+      "agent": "founder_dna",
+      "run_status": "success",
+      "reason": null,
+      "stamp": "needs_proof",
+      "headline": "Maya's record agrees. One claim about Tom could not be checked.",
+      "confidence": 0.7,
+      "visual": {
+        "kind": "founder_timeline",
+        "founders": [
+          {
+            "name": "Maya Rao",
+            "role": "CEO",
+            "identity": "resolved",
+            "archetype": "domain_expert",
+            "positions": [],
+            "claims": [
+              {
+                "claim": "Ran two clinics",
+                "result": "match",
+                "source": "https://example.com/maya",
+                "note": ""
+              }
+            ],
+            "gaps": [],
+            "public_record": "clear"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "severity": "info",
+          "text": "Maya Rao: 4 of 4 claims confirmed",
+          "sources": [
+            "https://example.com/maya"
+          ]
+        }
+      ],
+      "not_checked": [
+        "Tom Ellery: identity ambiguous"
+      ],
+      "hotseat_questions": [],
+      "is_private": true
+    },
+    {
+      "agent": "financial_forensics",
+      "run_status": "success",
+      "reason": null,
+      "stamp": "doesnt_hold",
+      "headline": "The deck says $40k a month. The model says $12k.",
+      "confidence": 0.7,
+      "visual": {
+        "kind": "fuel_gauge",
+        "currency": "USD",
+        "cash_balance": 900000,
+        "burn_monthly": 110000,
+        "runway_months": 8.2,
+        "cases": null,
+        "valuation_verdict": "stretched",
+        "circled": [
+          {
+            "type": "cross_document_mismatch",
+            "location": "deck p9 / model p2",
+            "severity": "high",
+            "method_confidence": "high",
+            "explanation": "Revenue differs by $28k"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "severity": "critical",
+          "text": "Monthly revenue differs between deck and model",
+          "sources": [
+            "deck, page 9; model, page 2"
+          ]
+        }
+      ],
+      "not_checked": [],
+      "hotseat_questions": [
+        "$40k or $12k: which is right?"
+      ],
+      "is_private": true
+    },
+    {
+      "agent": "ai_visibility",
+      "run_status": "success",
+      "reason": null,
+      "stamp": "needs_proof",
+      "headline": "AI models know the name but rarely recommend it.",
+      "confidence": 0.7,
+      "visual": {
+        "kind": "chat_bubbles",
+        "models_asked": [
+          "gemini",
+          "mistral"
+        ],
+        "mention_rate": 0.1,
+        "bubbles": [
+          {
+            "model": "gemini",
+            "question": "What is Kettle Clinic?",
+            "quote": "Kettle Clinic, founded in 2019, makes clinic software.",
+            "corrections": [
+              {
+                "field": "founding_year",
+                "verdict": "incorrect",
+                "claimed": "2019",
+                "truth": "2024"
+              }
+            ]
+          }
+        ],
+        "competitors_ahead": [
+          {
+            "name": "Competitor A",
+            "their_rate": 0.6,
+            "our_rate": 0.1
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "severity": "warning",
+          "text": "Wrong founding year",
+          "sources": [
+            "response r1"
+          ]
+        }
+      ],
+      "not_checked": [],
+      "hotseat_questions": [],
+      "is_private": false
+    },
+    {
+      "agent": "ai_visibility_advisor",
+      "run_status": "skipped",
+      "reason": "Not requested",
+      "stamp": null,
+      "headline": "No plan was made in this run.",
+      "confidence": null,
+      "visual": null,
+      "evidence": [],
+      "not_checked": [],
+      "hotseat_questions": [],
+      "is_private": false
+    }
+  ],
+  "hotseat": {
+    "interview_id": "int_1",
+    "status": "finished",
+    "verdict": "Your revenue answer fell apart.",
+    "fix_first": [
+      {
+        "turn_id": "t1",
+        "fix": "Say what is signed and what is collected."
+      }
+    ],
+    "replay": [
+      {
+        "turn_id": "t1",
+        "follow_up_to": null,
+        "asked_from": {
+          "agent": "financial_forensics",
+          "evidence": "Monthly revenue differs between deck and model"
+        },
+        "question": "Your deck says $40k a month. Your model says $12k. Which is right?",
+        "answer": "We're growing really fast, so it's around $40k.",
+        "marks": [
+          {
+            "quote": "around $40k",
+            "note": "Your model says $12k.",
+            "source": "model, page 2"
+          }
+        ],
+        "better_answer": "We've signed [amount] in contracts and collected $12k this month.",
+        "score": {
+          "direct": 0,
+          "specific": 1,
+          "consistent": 0
+        },
+        "unchecked_claims": [
+          "Growing really fast"
+        ]
+      }
+    ]
+  }
+}
